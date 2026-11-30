@@ -38,6 +38,7 @@ Follow this file strictly when 疆疆 asks to deploy to PPE, troubleshoot missin
 2. 逐分支对照**最新定稿 PRD + 各轮评审会拍板决议 + 最新 Figma 状态矩阵 + 服务端 IDL + 埋点表**，分两张表输出可直接发给 QA 的审查结论：
    - **（一）现有用例中的错误 / 过期描述（❌ 需修改）**：标明脑图完整路径、当前错误写法、最新正确预期及拍板来源；
    - **（二）脑图完全遗漏的核心与边界场景（➕ 需补充）**：重点覆盖多段位主题色、空状态/达成态、低版本客户端交叉兼容、连麦嘉宾隔离、横竖屏旋转保持、Opt-out 与地区合规（EEA）等。
+3. **若 QA 测试验收涉及 ByteIO 埋点测试计划（`byteio/debugger/plan`）或埋点三方对账**：统一按 [`stage-6-tracking-review.md` §5（飞书埋点表 × ByteIO 线上规则 × 最新代码三方全量对账）](stage-6-tracking-review.md#5-飞书埋点表--byteio-线上规则--最新代码三方全量对账--three-way-tracking-audit-feishu--byteio--code) 执行，不在此重复定义。
 
 ---
 

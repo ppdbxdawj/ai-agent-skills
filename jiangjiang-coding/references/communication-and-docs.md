@@ -42,9 +42,9 @@ Read this when writing technical write-ups, weekly reports, design docs, review 
   Replace "流水线" / "链路" with concrete pipeline stage names.
 - **技术分享 / 技术文档保持正式、克制、凝练的书面工程语态（不口语聊天，也不写生硬翻译腔）**：
   1. **不写成口语聊天体或江湖俗语**：技术分享要有正式的书面结构与专业信息密度，既不用江湖黑话（如"翻车 / 掉头发 / 一把梭 / 死穴"），也不用随口的聊天大白话（如"往前看，得先… / 费功夫 / 抓回来 / 算了一笔账 / 包成了同一个样子"）；
-  2. **去 AI 腔靠修顺病句搭配，而不是把语域降成口语**：避免欧化翻译腔与生硬搭配（如"将…交付为… / 横亘着工程鸿沟 / 将…覆盖至 / 工程副产物 / 爆炸半径 / 多承载于 / 徒增 / 以 X 拦截…以 Y 熔断…"），改为自然准确的书面现代汉语（如"达到上架标准 / 已覆盖 / 工程收益 / 波及范围 / 多记录在 / 额外产生"）；
-  3. **结构清晰克制**：一二级标题可用清晰的书面结构，但不要机械堆砌无意义的四字前缀标签（如`服务架构：`/`编排选型：`/`协作前置：`这类去掉后标题反而更利落的前缀），列表加粗前缀只在确实提炼出独立维度时使用。`[疆疆 updated 2026-11-30 (cross-project)]`  
-  Keep a formal, restrained, crisp written engineering register in technical sharings/docs — neither chatty spoken colloquialisms ("得先 / 费功夫 / 算了一笔账 / 翻车 / 一把梭") nor stiff translationese/awkward collocations ("将…交付为 / 横亘着工程鸿沟 / 将…覆盖至 / 工程副产物"). Remove AI-isms by fixing unnatural syntax while preserving formal written density, and drop redundant 4-char prefix labels when headings stand cleanly on their own.
+  2. **去 AI 腔靠修顺病句搭配，而不是把语域降成口语**：避免欧化翻译腔、四字压缩电报腔与生硬搭配（如"将…交付为… / 横亘着工程鸿沟 / 将…覆盖至 / 工程副产物 / 爆炸半径 / 多承载于 / 徒增 / 以 X 拦截…以 Y 熔断… / 已新增挂载联动报表 / 全量真机上报验证 / 单发 / 针对…的主播"），改为自然准确的书面现代汉语（如"达到上架标准 / 已覆盖 / 工程收益 / 波及范围 / 多记录在 / 额外产生 / 新增图表 / 测试计划"），业务术语沿用团队真实叫法（如说"普通礼物"而非把 `Classic Gifts` 生硬回译为"经典礼物"）；
+  3. **结构清晰克制**：一二级标题可用清晰的书面结构，但不要机械堆砌无意义的四字前缀标签（如`服务架构：`/`编排选型：`/`协作前置：`这类去掉后标题反而更利落的前缀），避免通篇套用 `- **小标题：**` 冒号加粗列表代替正常书面段落，列表加粗前缀只在确实提炼出独立维度时使用。`[疆疆 updated 2026-11-30 (cross-project)]`  
+  Keep a formal, restrained, crisp written engineering register in technical sharings/docs — neither chatty spoken colloquialisms ("得先 / 费功夫 / 算了一笔账 / 翻车 / 一把梭") nor stiff translationese/telegraphic collocations ("将…交付为 / 横亘着工程鸿沟 / 已新增挂载联动报表 / 全量真机上报验证"). Remove AI-isms by fixing unnatural syntax and back-translated terms while preserving formal written density, avoid mechanical `- **Label:**` lists where clean paragraphs work better, and drop redundant 4-char prefix labels when headings stand cleanly on their own.
 
 ## 内容深度
 
@@ -89,6 +89,8 @@ Read this when writing technical write-ups, weekly reports, design docs, review 
   Iterate on the same doc rather than spawning v2 / v3 files; one source of truth per deliverable.
 - **大段调研 / 架构对比走独立 doc，不塞 plan**：实施 plan 文档保持轻量；把"为什么选 X 不选 Y"这种长篇调研拆到 `docs/research-*.md` 之类的独立文档，再在 plan 里链接。`[疆疆 added 2026-05-25 (cross-project)]`  
   Long research / architecture comparisons live in their own docs (e.g. `docs/research-*.md`); the plan only links to them.
+- **需求整体汇总 / Feature One-Pager 做成「薄索引」，不重复铺技术细节**：当 PRD、两端技术方案、埋点表等专项文档已经齐备时，总结整个需求的汇总文档不需要长篇复述业务公式、频控边界或实现细节，只保留每块事项的简短核心介绍 + 直达链接/ID 索引（如基本介绍、POC & 文档、前端包与入口、送礼入口与埋点、看板与监控、测试与发布）。`[疆疆 added 2026-11-30 (cross-project)]`  
+  Keep overall requirement summary / Feature One-Pager docs lean and index-oriented when PRD, tech designs, and tracking sheets already exist: include only a brief core summary plus direct links/IDs per area rather than repeating detailed rules or implementation specifics.
 
 ## 给 leader 的变更说明
 

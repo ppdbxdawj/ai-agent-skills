@@ -28,7 +28,19 @@
     "should_trigger": true
   },
   {
+    "query": "完整比对下 埋点文档最新版、byteio最新链接（需求 219204 和 QA 测试计划 8567）、最新的代码，看下是否仍有问题以及如何修复",
+    "should_trigger": true
+  },
+  {
+    "query": "QA 跑 byteio debugger/plan 的时候有几个公共按钮埋点老是挂，帮我对照飞书埋点表和当前分支代码排查下是代码漏传还是平台规则问题",
+    "should_trigger": true
+  },
+  {
     "query": "把这一行 typo 修一下然后跑 lint",
+    "should_trigger": false
+  },
+  {
+    "query": "tracking-cli 怎么安装和登录认证？我看下命令行参数列表",
     "should_trigger": false
   },
   {

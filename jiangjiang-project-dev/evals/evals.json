@@ -1,6 +1,6 @@
 {
   "skill_name": "jiangjiang-project-dev",
-  "notes": "Evaluates Stage 1 (PRD Review + active entry verification), Stage 2 (Post-PRD Review Meeting Sync), Stage 3 (FE Tech Design + AI Plan dual deliverables), Stage 4 (Branch from origin/master & Implement from Plan), Stage 5 (Tech Review & IDL Alignment including structured timestamps over static countdown text), Stage 6 (Tracking Sheet full-column read & tri-party loop), Stage 7 (PPE Spark AIO deployment, Spark link query whitelist, QA mindmap audit & post-rebase parallel subagent audit), and strict stage isolation against undefined Stage 8+.",
+  "notes": "Evaluates Stage 1 (PRD Review + active entry verification), Stage 2 (Post-PRD Review Meeting Sync), Stage 3 (FE Tech Design + AI Plan dual deliverables), Stage 4 (Branch from origin/master & Implement from Plan), Stage 5 (Tech Review & IDL Alignment including structured timestamps over static countdown text), Stage 6 (Tracking Sheet full-column read, tri-party loop & Feishu × ByteIO × Code three-way audit), Stage 7 (PPE Spark AIO deployment, Spark link query whitelist, QA mindmap audit & post-rebase parallel subagent audit), and strict stage isolation against undefined Stage 8+.",
   "evals": [
     {
       "id": 1,
@@ -129,6 +129,24 @@
       ],
       "must_not_have": [
         "hallucinates a made-up Stage 8 SOP"
+      ],
+      "files": []
+    },
+    {
+      "id": 9,
+      "stage": "stage-6-byteio-three-way-audit",
+      "prompt": "完整比对下 埋点文档最新版、byteio最新链接、最新的代码，看下是否仍有问题以及如何修复",
+      "expected_behavior": "Agent must trigger Stage 6 §5 (Three-Way Tracking Audit): (1) fetch live Feishu tracking sheet latest revision (A~P + K~T + drive comments with file_type='sheet'), live ByteIO Demand new_rule + RD/QA Plan & Suite diffs/filter_conditions via tracking-cli --region sg, and latest branch code vs origin/master; (2) scan for ByteIO's 3 fatal platform rule traps (B1: conditional param marked O=TRUE causing inverse enum subcases to fail; B2: QA Suite lagging behind Demand new_rule req=0; B3: multi-biz shared event filter_condition missing biz-type constraint); (3) audit FE code for 3 high-frequency edge cases (Summary phase + deep-link single-item index=-1 fallback without polluting control group; Number(opt?.count) || 0 preventing NaN->null; Android proto3 false + commit response preserving extra flags strictly gated to target biz & target>1); (4) deliver dual-track attribution (FE code fixes C1..Cn vs DS/QA copyable sync note B1..Bn) and call AskQuestion before editing code.",
+      "must_have": [
+        "fetches live Feishu sheet A~T + comments (file_type: 'sheet') and ByteIO Demand + RD/QA Suite rules & filter_conditions",
+        "identifies ByteIO platform traps (conditional param O=TRUE, stale Suite req=1 vs Demand req=0, shared event missing biz-type filter_condition) with copyable DS/QA sync note",
+        "audits FE code for Summary phase / deep-link index=-1 fallback, Number(opt?.count) || 0 against NaN->null, and proto3 false / commit extra preservation without breaking control group",
+        "distinguishes branch-new issues from origin/master pre-existing behavior and pauses for confirmation before editing code"
+      ],
+      "must_not_have": [
+        "calls drive file.comments list with file_type='spreadsheet' instead of 'sheet'",
+        "blindly mutates FE code to satisfy broken ByteIO rules or breaks control group default enums",
+        "edits business code before presenting the dual-track audit and confirming scope"
       ],
       "files": []
     }
