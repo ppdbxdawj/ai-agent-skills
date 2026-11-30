@@ -40,6 +40,8 @@ Read this when writing technical write-ups, weekly reports, design docs, review 
   Run a humanizer pass before sharing.
 - **不要"流水线 / 链路"这类抽象词**，需要时换成"端到端生产链路"或更具体的环节描述。  
   Replace "流水线" / "链路" with concrete pipeline stage names.
+- **技术分享 / 技术文档去 AI 腔不等于过度白话和冗余**：「说人话」是指主谓宾清楚、结论先行、句式克制平实，避免矫枉过正写成口水话或江湖俗语（如"翻车 / 掉头发 / 一把梭 / 死穴 / 备胎 / 十万八千里 / 蹭蹭往上涨"）；同时砍掉章节开头的空泛过渡铺垫和跨段同义复述，段首直接给工程判断、约束与量化结果。`[疆疆 added 2026-11-30 (cross-project)]`  
+  Plain-spoken technical writing means crisp, restrained engineering prose — don't overcorrect anti-AI rules into chatty slang or exaggerated idioms, and cut throat-clearing transitions and cross-section repetition so every paragraph leads directly with engineering trade-offs and measurable outcomes.
 
 ## 内容深度
 
