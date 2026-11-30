@@ -26,9 +26,17 @@ Follow this file strictly when 疆疆 asks to set up Slardar & Tea observability
 
 ## 2. CLI 自动建图、授权避坑与 Tea 60 列网格修复 | Automated Provisioning & 60-Col Grid Fix
 
-1. **Slardar 看板与图表创建（`internal-cli slardar-web`）**：
-   - 先调 `internal-cli slardar-web dashboard get --id <preset_kanban_id> --include-raw --json` 获取同 `bid` 预设核心看板（`[Quality-Perf]core-indicators`）的真实 `measure_list` 结构，再调 `dashboard create` + `dashboard item add` 注入本次新增页面 `pid`（PV、JS Error、容器报错、`actual_fmp` 分位值）与新增后端接口异常事件（如 `LIVE_GIFT_GALLERY_API_ERROR`、`tt-live-lynx-api-e2e-log`）；
-   - 若需配告警（`alarm-rule-create`），先走默认 dry-run 给疆疆确认阈值与通知群，获批后再加 `--confirm`。
+1. **Slardar 看板与个人专属报警创建（`internal-cli slardar-web` / `apm-cli`）**：
+   - **看板建图**：先调 `internal-cli slardar-web dashboard get --id <preset_kanban_id> --include-raw --json` 获取同 `bid` 预设核心看板（`[Quality-Perf]core-indicators`）的真实 `measure_list` 结构，再调 `dashboard create` + `dashboard item add` 注入本次新增页面 `pid`（PV、JS Error、容器报错、`actual_fmp` 分位值）与新增后端接口异常事件（如 `LIVE_GIFT_GALLERY_API_ERROR`、`tt-live-lynx-api-e2e-log`）；
+   - **个人功能级报警默认「仅发本人、严禁升级到领导或打扰公共群」** `[疆疆 added 2026-11-30]`：
+     - **不动存量公共基线**：各工程包上原有的架构组/团队 V7 公共规则（如 `JS Error Rate-V7`、`Container Error Rate-V7` 及挂了 `alarm-ring` 的 `P0` SLI 规则）一律保持原样，**严禁修改或覆盖**；
+     - **零升级通知锁死配置**：为本次新功能/新页面（如新建 `pages/pin` 或新接口）补专属报警时，默认固定使用以下非升级配置——
+       - `alarm_level: "P2"`（最低优先级，不触发 P0/P1 SLI Incident 治理与未响应升级）；
+       - `methods: ["lark"]`、`receivers: ["<owner_username>"]`（仅飞书机器人私聊发给本人）；
+       - `chats: []`、`chat_info: { "chat_list": [], "lark_tenant": "<tenant>" }`（不推任何公共报警群）；
+       - **严禁配置 `callback_url`**（避免命中 `alarm-ring` 电话外呼与 Oncall 逐级上升到 leader），保持 `origin_oid: ""`、`origin_org_template_id: 0`、`workflow_id: 0`、`is_downgrade: true`；
+       - 配齐防抖聚合（`extra_event_string` 含 `window_detection: {"windows": 3, "min_trigger": 2}` 与 `agg_notif: {"duration": 3600, "max_aggregate": 99}`）及最小流量门槛（如 `alarm_user_threshold: 10~20`、`alarm_sample_threshold: 30~50`、`exclude_null: true`），防止放量前零星测试流量误报；
+     - **过滤口径先验真再回读**：容器错误排除正常关闭码 `204 / 205`；`tt-live-lynx-api-e2e-log` 的 `api_url` 过滤值必须先核对请求中间件实际拼装的完整 `prefix + url`（切勿只写相对路径），执行 `alarm-rule-create`（未获明确授权前先走默认 dry-run）后，必跑 `apm-cli alarm detail --id <id> --bid <bid> --region i18n` 回读核验级别、接收人、通知方式与过滤条件。
 2. **Tea 报表批量生成与飞书二次授权避坑（`internal-cli tea`）**：
    - 用 `internal-cli tea analysis event --project-id <pid> --event <event> --indicator count --group <dim:event,...> --last 7d --print-dsl` 生成标准 Tea v3 DSL。**所有 DSL 与批处理脚本一律写入持久化 Agent Store 或 `/tmp`，严禁落入 Git 工作区**；
    - 调用 `internal-cli --site i18n-tt --json tea report create --project-id <pid> --dashboard-id <did> --name "[<Feature>] ..." --dsl-file <path> --tea-site sg --auth-mode titan` 创建报表，再用 `tea dashboard subscribe-reports` 批量挂载；
@@ -67,3 +75,4 @@ Follow this file strictly when 疆疆 asks to set up Slardar & Tea observability
 - ❌ 不把临时 Tea DSL JSON、挂载脚本或 One-Pager 草稿写进 Git 仓库工作区。
 - ❌ 不在未查清存量项目看板位置与真实流量 `bid` 前盲目新建孤立看板。
 - ❌ 不把 Feature One-Pager 写成几百行的第二份技术方案，也不用全量 `overwrite` 更新已有技术方案文档。
+- ❌ 新建个人功能级 Slardar 报警时不配 `P0/P1`、不挂 `callback_url`（`alarm-ring` 电话/逐级上升回调）或公共报警群，也不改动包上原有的公共基线报警。

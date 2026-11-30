@@ -40,11 +40,11 @@ Read this when writing technical write-ups, weekly reports, design docs, review 
   Run a humanizer pass before sharing.
 - **不要"流水线 / 链路"这类抽象词**，需要时换成"端到端生产链路"或更具体的环节描述。  
   Replace "流水线" / "链路" with concrete pipeline stage names.
-- **技术分享 / 技术文档保持正式、克制、凝练的书面工程语态（不口语聊天，也不写生硬翻译腔）**：
-  1. **不写成口语聊天体或江湖俗语**：技术分享要有正式的书面结构与专业信息密度，既不用江湖黑话（如"翻车 / 掉头发 / 一把梭 / 死穴"），也不用随口的聊天大白话（如"往前看，得先… / 费功夫 / 抓回来 / 算了一笔账 / 包成了同一个样子"）；
-  2. **去 AI 腔靠修顺病句搭配，而不是把语域降成口语**：避免欧化翻译腔、四字压缩电报腔与生硬搭配（如"将…交付为… / 横亘着工程鸿沟 / 将…覆盖至 / 工程副产物 / 爆炸半径 / 多承载于 / 徒增 / 以 X 拦截…以 Y 熔断… / 已新增挂载联动报表 / 全量真机上报验证 / 单发 / 针对…的主播"），改为自然准确的书面现代汉语（如"达到上架标准 / 已覆盖 / 工程收益 / 波及范围 / 多记录在 / 额外产生 / 新增图表 / 测试计划"），业务术语沿用团队真实叫法（如说"普通礼物"而非把 `Classic Gifts` 生硬回译为"经典礼物"）；
-  3. **结构清晰克制**：一二级标题可用清晰的书面结构，但不要机械堆砌无意义的四字前缀标签（如`服务架构：`/`编排选型：`/`协作前置：`这类去掉后标题反而更利落的前缀），避免通篇套用 `- **小标题：**` 冒号加粗列表代替正常书面段落，列表加粗前缀只在确实提炼出独立维度时使用。`[疆疆 updated 2026-11-30 (cross-project)]`  
-  Keep a formal, restrained, crisp written engineering register in technical sharings/docs — neither chatty spoken colloquialisms ("得先 / 费功夫 / 算了一笔账 / 翻车 / 一把梭") nor stiff translationese/telegraphic collocations ("将…交付为 / 横亘着工程鸿沟 / 已新增挂载联动报表 / 全量真机上报验证"). Remove AI-isms by fixing unnatural syntax and back-translated terms while preserving formal written density, avoid mechanical `- **Label:**` lists where clean paragraphs work better, and drop redundant 4-char prefix labels when headings stand cleanly on their own.
+- **技术分享 / 技术文档保持朴素、干脆、克制的研发书面语态（不口语聊天，更拒绝 AI 包装总结腔与翻译腔）**：
+  1. **标题用短平直的真实工程词**：写`系统组成 / AI Coding 的落地边界 / 多源热点挖掘 / 为什么选确定性流程而不是 Agentic / 问题定义前置 / 工程补偿与系统骨架`，**严禁**写成修饰词拉满的大模型总结标题（如`面向不确定模型的确定性系统设计 / 模块契约清晰化与 AI Coding 交付 / 合规拦截与审美质检分离的四层审核漏斗`），也不要机械堆砌无意义的四字前缀标签（如`服务架构：`/`编排选型：`/`协作前置：`）；
+  2. **去 AI 腔靠朴素动词和修顺病句搭配，而不是把语域降成口语**：避免欧化翻译腔、四字压缩电报腔、AI 套话连词与包装词（如"之所以…是为了… / 为此，我们将…确立为… / 前置收敛 / 交叉印证 / 单图主观体感 / 将…交付为… / 横亘着工程鸿沟 / 将…覆盖至 / 工程副产物 / 爆炸半径 / 多承载于 / 徒增 / 以 X 拦截…以 Y 熔断… / 已新增挂载联动报表 / 全量真机上报验证 / 单发 / 针对…的主播"），改为自然干脆的书面现代汉语和具体参数案例（如"这样拆的原因很简单 / 达到上架标准 / 已覆盖 / 波及范围 / 多记录在 / 额外产生 / 新增图表 / 测试计划"），业务术语沿用团队真实叫法（如说"普通礼物"而非把 `Classic Gifts` 生硬回译为"经典礼物"）；
+  3. **不写成口语聊天体或机械标签列表**：既不用江湖黑话或聊天大白话（如"翻车 / 掉头发 / 一把梭 / 死穴 / 往前看，得先… / 费功夫 / 抓回来 / 算了一笔账 / 包成了同一个样子"），也不要给本来就清楚的问题强套`边界划分：/ 上下文密度：/ 评估基准：`这类咨询报告标签或通篇 `- **小标题：**` 列表，并删掉紧跟标题后单纯复读标题的一句话废话导语。`[疆疆 updated 2026-11-30 (cross-project)]`  
+  Keep a crisp, unpretentious, restrained R&D written register in technical sharings/docs — use short plain engineering headings (`系统组成 / 多源热点挖掘 / 问题定义前置`) instead of adjective-stuffed AI summary titles (`面向不确定模型的确定性系统设计 / 模块契约清晰化`), avoid both chatty spoken slang ("得先 / 费功夫 / 算了一笔账 / 翻车 / 一把梭") and stiff translationese/packaging glue ("之所以…是为了… / 为此我们将…确立为 / 前置收敛 / 将…交付为 / 横亘着工程鸿沟 / 已新增挂载联动报表"), avoid synthetic consultant labels (`边界划分：/ 上下文密度：`) and 1-line header-restatement warm-ups, and stick to authentic team terminology.
 
 ## 内容深度
 
