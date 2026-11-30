@@ -60,7 +60,7 @@ Follow this file strictly when 疆疆 asks to set up Slardar & Tea observability
      2. **`POC & 文档`**：表格汇总 `Meego`、`PRD`（中英文 + DS 测算）、`Figma & 文案`（设计稿 + Content Tracker + Starling）、`Server`（技术方案 + `api_idl MR` + Devflow）、`FE`（技术方案 + FE Plan + Monorepo MR）、`Client`、`Data / DW`（埋点表 + 数仓文档 + ByteIO 计划）、`QA`；
      3. **`前端包与入口`**：表格列出涉及工程包、SCM / 部署方式（Spark AIO vs Gecko）、页面与 Spark 短链链接、一句话改动摘要；
      4. **`送礼入口与埋点`**：有效 `gift_enter_from` 列表、本期新增埋点事件名，以及 DS 埋点表与 ByteIO 测试计划直达链接；
-     5. **`看板与监控`**：Tea 业务看板链接 + Slardar 专项看板与各包核心指标看板链接；
+     5. **`看板与监控`**：Tea 业务看板链接 + Slardar 专项看板、本次新增专属报警规则直链与各包核心指标看板链接；
      6. **`测试与发布`**：BITS 开发任务、上线前需发布到线上的新建/改参 Spark 短链与 Roma 投放集合、测试重置工具与 MIS 白名单、Libra 实验 Flight。
 2. **书面工程语态与术语保真（反 AI 腔）**：
    - 严格执行 [`communication-and-docs.md`](../../jiangjiang-coding/references/communication-and-docs.md) 的文风规则：不用口语黑话，也剔除生硬翻译腔与四字电报词（如避免“已新增挂载联动报表 / 全量真机上报验证 / 单发 / 针对…的主播”），业务术语沿用团队真实叫法（如 `normal_gifts` 写“普通礼物”而非生硬回译“经典礼物”）。
