@@ -155,7 +155,7 @@ This skill is not the harness; it is the **policy + memory** layer riding on top
 | 数据建模、队列 / 限流、敏感配置、节点契约 / 服务拆分、资产输出格式 | [`references/architecture-and-data.md`](references/architecture-and-data.md) |
 | 写技术文档 / 周报 / 评审材料 / 给 leader 的变更说明 | [`references/communication-and-docs.md`](references/communication-and-docs.md) |
 | 写 AI coding plan / implementation plan / 技术方案 / Plan Mode 方案 | [`references/plan-writing.md`](references/plan-writing.md) |
-| 工作项目开发多阶段流程（Stage 1: PRD Review → Stage 2: PRD 评审会复盘 → Stage 3: 撰写前端技术方案 → Stage 4: 切分支开发 → Stage 5: 技术评审与 IDL 对齐 → Stage 6: 埋点评审与落地，阶段严格隔离） | [`../jiangjiang-project-dev/SKILL.md`](../jiangjiang-project-dev/SKILL.md) `[2026-11-09]` |
+| 工作项目开发多阶段流程（Stage 1: PRD Review → Stage 2: 评审会复盘 → Stage 3: 前端技术方案/FE Plan → Stage 4: 切分支开发 → Stage 5: 技术评审与 IDL → Stage 6: 埋点与 ByteIO 三方对账 → Stage 7: PPE 联调/QA 对账/合码走查 → Stage 8: Slardar/Tea 看板与 One-Pager 收口，阶段严格隔离） | [`../jiangjiang-project-dev/SKILL.md`](../jiangjiang-project-dev/SKILL.md) `[2026-11-30]` |
 | 出现意料外报错、典型坑、安全 / 密钥事故 | [`references/pitfalls.md`](references/pitfalls.md) |
 
 ### 3.2 项目专用 / Project-specific
@@ -245,10 +245,10 @@ skill 的 description 里写了"渐进式按需加载"，但 agent 经常忘了�
 下面这些类目目前**没有从对话里直接观察到**，疆疆口述补充后再加。Agent 不要凭空假设。
 
 - 安全 / 合规 / 敏感字段（部分见 [`architecture-and-data.md`](references/architecture-and-data.md#敏感配置) 与 [`pitfalls.md`](references/pitfalls.md#密钥处理)）
-- 可观测性 / 日志 / metrics 命名规范
+- 可观测性 / 日志 / metrics 命名规范（前端项目上线前 Slardar + Tea 看板建设见 [`jiangjiang-project-dev` Stage 8](../jiangjiang-project-dev/references/stage-8-dashboards-and-one-pager.md)）
 - 命名 / 文件大小 / 测试覆盖要求
-- code review 关注点
-- 联调 / 部署 / PPE 流程
+- code review 关注点（合码前 Rebase 并行子 Agent 走查见 [`jiangjiang-project-dev` Stage 7](../jiangjiang-project-dev/references/stage-7-deploy-qa-and-premerge-audit.md)）
+- 跨项目后端/非 Monorepo 联调部署流程（`live_revenue_monorepo` BITS + Spark AIO PPE 流程已收入 [`jiangjiang-project-dev` Stage 7](../jiangjiang-project-dev/references/stage-7-deploy-qa-and-premerge-audit.md)）
 - ……其它疆疆想到的
 
 > 写入时按 §4.2 的 routing 表归位。

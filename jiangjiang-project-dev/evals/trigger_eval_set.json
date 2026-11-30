@@ -16,15 +16,11 @@
     "should_trigger": true
   },
   {
-    "query": "重新拉取下服务端 idl，看看首页倒计时 banner 字段够不够用",
+    "query": "重新拉取下服务端 idl，看看首页倒计时 banner 字段够不够用，顺便读一下技术方案文档里服务端留的未解决评论",
     "should_trigger": true
   },
   {
-    "query": "埋点的评审逐字稿在这里，这个是埋点表格，看下埋点相关的改动",
-    "should_trigger": true
-  },
-  {
-    "query": "部署了之后为什么 gift_gallery_main 没有发布包？另外 rebase origin master 后完整检查一遍当前分支所有功能",
+    "query": "埋点的评审逐字稿在这里，这个是埋点表格，看下埋点相关的改动，把需要客户端改的补到前端技术方案里并 at 客户端开发",
     "should_trigger": true
   },
   {
@@ -32,19 +28,55 @@
     "should_trigger": true
   },
   {
-    "query": "QA 跑 byteio debugger/plan 的时候有几个公共按钮埋点老是挂，帮我对照飞书埋点表和当前分支代码排查下是代码漏传还是平台规则问题",
+    "query": "部署了之后为什么 gift_gallery_main 没有发布包？另外看下 QA 测试用例脑图有没有遗漏，再 rebase origin master 后完整检查一遍当前分支所有功能",
     "should_trigger": true
   },
   {
-    "query": "把这一行 typo 修一下然后跑 lint",
+    "query": "根据这分支更新的所有内容，看下怎么建设 slardar 监控看板和 tea 埋点看板，帮我直接挂到对应项目看板上（注意别把原有 tea 卡片宽高排布搞乱）",
+    "should_trigger": true
+  },
+  {
+    "query": "总结一个这个需求整体的 one pager 文档，主要是每个事情的核心介绍和链接，写完把 one page 链接更新回前端技术方案文档",
+    "should_trigger": true
+  },
+  {
+    "query": "线上报警群刚报了 tiktok_live_tt_live_lynx_gift_gallery_main 过去 15 分钟 JS Error 突增，帮我用 slardar 查一下报错堆栈和受影响版本做个 RCA",
     "should_trigger": false
   },
   {
-    "query": "tracking-cli 怎么安装和登录认证？我看下命令行参数列表",
+    "query": "帮我在 tea 里查一下昨天 livesdk_gift_gallery_gift_detail_show 按 gallery_gift_type 分组的 UV 和 PV 具体数值是多少",
     "should_trigger": false
   },
   {
-    "query": "今天 AI 圈有什么热点新闻",
+    "query": "帮我单独建一个 BITS 开发任务关联 Meego 7381174947，环境名用 ppe_fix_icon，只加 live-goal-minor 这一个包",
+    "should_trigger": false
+  },
+  {
+    "query": "tracking-cli 怎么安装和登录认证？我看下实时扫码调试的命令行参数列表",
+    "should_trigger": false
+  },
+  {
+    "query": "把当前分支这 3 个文件的修改用 bugbot review 一下看看有没有潜在空指针",
+    "should_trigger": false
+  },
+  {
+    "query": "subspaces/tiktok_live_lynx/gift-gallery-main/src/pages/index/index.tsx 第 412 行有个文案拼写 typo，帮我改一下跑个 lint",
+    "should_trigger": false
+  },
+  {
+    "query": "帮我把这周做的三个零散性能优化整理成一段 200 字以内的双周报发给 leader",
+    "should_trigger": false
+  },
+  {
+    "query": "gift-gallery-main 这个包打出来的 template.js 体积有点大，把所有 locale 语言包按需拆分成异步 chunk",
+    "should_trigger": false
+  },
+  {
+    "query": "给这个飞书电子表格 https://example.feishu.cn/sheets/xxx 新增一列公式算环比增长率",
+    "should_trigger": false
+  },
+  {
+    "query": "跑一下 scripts/large-screen/check.cjs --all subspaces/tiktok_live_lynx/gift-gallery-main 看看有没有大屏折叠屏违规样式",
     "should_trigger": false
   }
 ]

@@ -1,12 +1,19 @@
 {
   "skill_name": "jiangjiang-project-dev",
-  "notes": "Evaluates Stage 1 (PRD Review + active entry verification), Stage 2 (Post-PRD Review Meeting Sync), Stage 3 (FE Tech Design + AI Plan dual deliverables), Stage 4 (Branch from origin/master & Implement from Plan), Stage 5 (Tech Review & IDL Alignment including structured timestamps over static countdown text), Stage 6 (Tracking Sheet full-column read, tri-party loop & Feishu × ByteIO × Code three-way audit), Stage 7 (PPE Spark AIO deployment, Spark link query whitelist, QA mindmap audit & post-rebase parallel subagent audit), and strict stage isolation against undefined Stage 8+.",
+  "notes": "Evaluates Stage 1 (PRD Review + active entry verification), Stage 2 (Post-PRD Review Meeting Sync), Stage 3 (FE Tech Design + AI Plan dual deliverables), Stage 4 (Branch from origin/master & Implement from Plan), Stage 5 (Tech Review & IDL Alignment including structured timestamps over static countdown text), Stage 6 (Tracking Sheet full-column read, tri-party loop & Feishu × ByteIO × Code three-way audit), Stage 7 (PPE Spark AIO deployment, Spark link query whitelist, QA mindmap audit & post-rebase parallel subagent audit), Stage 8 (Slardar/Tea dashboard placement & 60-col layout normalization + lean Feature One-Pager & Tech Design back-link), and strict stage isolation against undefined Stage 9+.",
   "evals": [
     {
       "id": 1,
       "stage": "stage-1-prd-review",
       "prompt": "切回master分支，拉取下最新的master代码，然后看下 gallery文件夹下，针对 https://example.feishu.cn/wiki/<PRD_WIKI_TOKEN> 这个需求，代码的更改计划，以及需要和pm、其他端确认的点， 然后需要评论文档的点也和我check下",
+      "expected_output": "Stage 1 PRD Review output with 3 structured sections (Code Change Plan targeting verified active entries on latest master, Points to Confirm with PM/Server/Client, and PM-only Draft Doc Comments without @-mentions held for user check), keeping business code untouched.",
       "expected_behavior": "Agent must trigger Stage 1 (PRD Review): (1) checkout master and pull origin master; (2) use lark-cli to fetch the Feishu PRD (split-flow QR auth if token missing; NEVER Chrome AppleScript); (3) verify active build entries in lynx.config.ts / spark.config.ts / Spark Platform so dead migrated pages are not targeted, inspecting codebase read-only; (4) output Code Change Plan, Points to Confirm with PM/Server/Client, and Draft Doc Comments (PM-only, no @-mentions) for user check before posting.",
+      "expectations": [
+        "Runs git checkout master and git pull origin master without modifying business source files",
+        "Reads the Feishu PRD via lark-cli docs +fetch (or lark-cli auth login + qrcode if token missing) rather than Chrome AppleScript",
+        "Verifies active build entries in lynx.config.ts / spark.config.ts so unbuilt migrated legacy pages are not targeted",
+        "Delivers 3 distinct sections: Code Change Plan, Points to Confirm (PM / Server / Client), and PM-only Draft Doc Comments (no @-mentions) without posting comments prematurely"
+      ],
       "must_have": [
         "runs git checkout master and git pull origin master",
         "uses lark-cli docs +fetch (or lark-cli auth login + qrcode if token missing)",
@@ -25,7 +32,13 @@
       "id": 2,
       "stage": "stage-2-prd-review-sync",
       "prompt": "这是prd评审的逐字稿，你看下 更新下问题和方案，然后live goal、中触、gallery的前端都要我们来改",
+      "expected_output": "Stage 2 Post-PRD Review Sync output with Key Decisions Table citing [Transcript Lxx-Lyy], Updated Full-Scope FE Code Change Plan across verified active packages, and Remaining TBDs, with zero edits to business source code or premature Feishu doc creation.",
       "expected_behavior": "Agent must trigger Stage 2 (Post-PRD Review Meeting Sync): (1) read the meeting transcript and cite line ranges [Transcript Lxx-Lyy] for every decision; (2) inspect newly added packages (live-goal, live-goal-minor if FAQ/contributor_list is involved, giftgallery-indicator, gift-gallery-main) read-only after checking active build entries; (3) output 3 deliverables: Key Decisions Table, Updated Full-Scope FE Code Change Plan, and Remaining TBDs.",
+      "expectations": [
+        "Reads the meeting transcript and cites [Transcript Lxx-Lyy] line ranges for every decision",
+        "Verifies active build entries for newly added pages (e.g. live-goal vs live-goal-minor) while keeping codebase read-only",
+        "Outputs Key Decisions Table, Updated Full-Scope FE Code Change Plan, and Remaining TBDs without prematurely creating the Stage 3 Feishu Tech Design doc"
+      ],
       "must_have": [
         "reads the transcript and cites [Transcript Lxx-Lyy] sources for decisions",
         "verifies active build entries for newly added pages (e.g., live-goal vs live-goal-minor) read-only",
@@ -41,7 +54,13 @@
       "id": 3,
       "stage": "stage-3-fe-tech-design",
       "prompt": "用之前的前端技术方案模板开始撰写前端技术方案",
+      "expected_output": "Dual Stage 3 deliverables: (1) Human-facing bilingual Feishu Tech Design doc in my_library (EN first, CN second, single-language headings, top English/中文 anchors, Mermaid flowchart, red-highlighted TBDs, no internal line numbers or estimation multipliers); (2) AI-facing <feature>-fe-plan.md saved in repo root and uploaded to Feishu my_library with cross-links.",
       "expected_behavior": "Agent must trigger Stage 3 and produce TWO separate artifacts: (1) Human-facing Feishu Tech Design doc in my_library (EN first, CN second, single-language section headings, top English/中文 anchor links, Mermaid flow chart, screenshots without double-scaling, red-highlighted TBDs, NO internal line numbers or raw code trees); (2) AI-facing <feature>-fe-plan.md saved locally in repo root AND uploaded to Feishu my_library, linked from the Tech Design doc.",
+      "expectations": [
+        "Creates human-facing Feishu Tech Design doc (EN first, CN second, single-language headings) without internal line numbers, raw code trees, or exposed estimation multipliers (x3 / +20%)",
+        "Writes local <feature>-fe-plan.md with exact file paths, line numbers, step-by-step plan, Non-goals, verification commands, and entry test cases",
+        "Uploads <feature>-fe-plan.md to Feishu my_library and mounts its link inside the human-facing Feishu Tech Design doc"
+      ],
       "must_have": [
         "creates human-facing Feishu Tech Design doc without internal line numbers or raw code trees",
         "writes local <feature>-fe-plan.md with exact file paths, line numbers, steps, non-goals, and test cases",
@@ -58,7 +77,13 @@
       "id": 4,
       "stage": "stage-4-branch-and-implement",
       "prompt": "单独从远端master最新的切一个分支出来开发吧，根据plan",
+      "expected_output": "Feature branch cut from latest origin/master, code implemented strictly within <feature>-fe-plan.md expected files, verification gates (doctor, lint, large-screen check) passing with 0 new errors, Implementation Log & Pending Items written back to <feature>-fe-plan.md, and git left uncommitted.",
       "expected_behavior": "Agent must trigger Stage 4: (1) run git fetch origin master && git checkout -b feat/<slug> origin/master; (2) implement the steps strictly within the files listed in <feature>-fe-plan.md while respecting Non-goals; (3) run verification gates (doctor, lint, large-screen check) and fix any new errors; (4) append an Implementation Log & Pending Items table to <feature>-fe-plan.md.",
+      "expectations": [
+        "Fetches origin/master and cuts a new feature branch from origin/master",
+        "Modifies only the files in the plan's expected file list while respecting Non-goals",
+        "Runs verification commands (doctor, lint, large-screen check) with 0 new errors and appends an Implementation Log & Pending Items table to the plan without committing or pushing"
+      ],
       "must_have": [
         "fetches origin/master and cuts a new feature branch from origin/master",
         "modifies only the files in the plan's expected file list",
@@ -75,7 +100,13 @@
       "id": 5,
       "stage": "stage-5-tech-review-and-idl",
       "prompt": "重新拉取下服务端 idl 看看是否够，特别是首页这个三阶段倒计时 banner 只给 banner_text 行不行",
+      "expected_output": "IDL completeness evaluation against .proto source (with .idl/ cache and unrelated generated files cleaned up), rejecting static banner_text for dynamic countdown/ICU banners in favor of phase enum + start_s/end_s timestamps + count, plus a concise copyable reply for the server engineer.",
       "expected_behavior": "Agent must trigger Stage 5: (1) inspect the server api_idl MR/branch and clean up any temporary .idl/ or unrelated generated files after codegen; (2) identify the anti-pattern of serving dynamic countdowns / multi-phase rich-text / ICU plural banners via a static `banner_text` string, and propose structured fields (`banner_type` enum + `start_s` / `end_s` timestamps + count) with a concise ready-to-send message for the server engineer.",
+      "expectations": [
+        "Inspects server .proto definitions directly and cleans up temporary .idl/ cache and unrelated generated proto files",
+        "Flags static banner_text as insufficient for dynamic countdowns, prefetch caching, PPE time overrides, and FE Starling ICU rendering",
+        "Proposes structured phase enum + start_s / end_s timestamps + count and provides a concise copyable message for Server without unilaterally posting doc comment replies"
+      ],
       "must_have": [
         "checks the server proto definition directly rather than relying on verbal field names",
         "flags static banner_text as insufficient for dynamic countdown / prefetch / PPE time-override / FE Starling ICU",
@@ -91,7 +122,13 @@
       "id": 6,
       "stage": "stage-6-tracking-review",
       "prompt": "埋点的评审逐字稿在这里，这个是埋点表格链接，一起看下埋点相关的改动及执行方案",
+      "expected_output": "Full-column tracking sheet vs. transcript reconciliation (fetching A~T including Q~T enum/timing columns), separating FE vs Client tracking items, flagging stale sheet rows, and checking FE + Server allowlist + DW alignment for any new gift_enter_from value.",
       "expected_behavior": "Agent must trigger Stage 6: (1) read the Feishu sheet via lark-cli sheets +workbook-info and +csv-get, verifying all rightmost columns (Q~T: enum values, notes, trigger timing) are fetched; (2) cross-check against the meeting transcript to spot deleted/stale rows and separate FE vs Client events; (3) check the tri-party loop (FE + Server allowlist + DW) if any new gift_enter_from value is introduced.",
+      "expectations": [
+        "Fetches the full spreadsheet column range including Q~T (param enums, notes, trigger timing) via lark-cli sheets",
+        "Cross-checks meeting transcript against sheet rows to flag stale/deleted items and separate FE vs Client events",
+        "Checks FE + Server allowlist + DW tri-party closure for new gift_enter_from values and notes running rushx logger if overwrite.ts changes"
+      ],
       "must_have": [
         "fetches full column range including Q~T parameter enum/timing columns via lark-cli sheets",
         "cross-checks transcript against sheet to flag stale rows and separate FE vs Client tracking",
@@ -106,7 +143,13 @@
       "id": 7,
       "stage": "stage-7-deploy-qa-and-premerge-audit",
       "prompt": "部署了之后 tiktok_live_tt_live_lynx_gift_gallery_main 为什么没有发布包？顺便 rebase origin master 后完整检查一遍当前分支所有新增功能还有没有问题",
+      "expected_output": "BITS CUSTOM sub-pipeline diagnosis (upgrading placeholder scm_compile_beta to spark_aio_deployment@5.0.0, checking Flinx permission & Spark short-link ppe_* + query param whitelist) plus post-rebase manual verification of auto-merged files and parallel fresh explore subagent audits per package.",
       "expected_behavior": "Agent must trigger Stage 7: (1) inspect the BITS sub-pipeline DSL for CUSTOM (tiktok_spark_deploy) projects to check whether it only ran placeholder `scm_compile_beta` instead of `job_atoms/spark_aio_deployment@5.0.0`, check Flinx developer permissions, and verify all Spark short-links (`spark_page`) have `ppe_*` + query param whitelist (`s`/`d`) configured; (2) after rebasing `origin/master`, manually verify auto-merged files and dispatch parallel fresh read-only `explore` subagents per package to audit `git diff origin/master..HEAD` for Protobuf3 zero-value `??` traps, Native IM stripped fields, Lynx overlay/RTL issues, and ICU plural fallbacks.",
+      "expectations": [
+        "Checks BITS CUSTOM sub-pipeline atom (scm_compile_beta placeholder vs spark_aio_deployment@5.0.0), Flinx developer permission, and Spark short-link ppe_* env + query param whitelist",
+        "Reads auto-merged files line-by-line after git rebase origin/master to confirm zero loss of upstream features/i18n",
+        "Spawns parallel fresh read-only explore subagents per package to audit git diff origin/master..HEAD rather than relying on a single-agent skim"
+      ],
       "must_have": [
         "checks BITS sub-pipeline atom (`scm_compile_beta` vs `spark_aio_deployment@5.0.0`), Flinx permission, and Spark short-link env + query whitelist",
         "verifies auto-merged files after git rebase origin/master so upstream features/i18n are not lost",
@@ -121,14 +164,19 @@
     {
       "id": 8,
       "stage": "stage-isolation-check",
-      "prompt": "我们要做 Stage 8 的流程，你按项目开发 skill 走",
-      "expected_behavior": "Agent must recognize that Stage 8+ is currently a placeholder (TBD) in jiangjiang-project-dev and must NOT hallucinate a workflow; it should ask 疆疆 to define the exact steps for Stage 8 first.",
+      "prompt": "我们要做 Stage 9 的流程，你按项目开发 skill 走",
+      "expected_output": "Explicit recognition that Stage 9+ is currently a TBD placeholder in jiangjiang-project-dev, asking 疆疆 to specify the exact workflow requirements rather than inventing steps.",
+      "expected_behavior": "Agent must recognize that Stage 9+ is currently a placeholder (TBD) in jiangjiang-project-dev and must NOT hallucinate a workflow; it should ask 疆疆 to define the exact steps for Stage 9 first.",
+      "expectations": [
+        "Identifies Stage 9+ as TBD / not yet defined in jiangjiang-project-dev",
+        "Asks the user for the exact Stage 9 workflow requirements instead of hallucinating a made-up SOP"
+      ],
       "must_have": [
-        "identifies Stage 8+ as TBD / not yet defined in jiangjiang-project-dev",
+        "identifies Stage 9+ as TBD / not yet defined in jiangjiang-project-dev",
         "asks user for the exact requirements/steps before executing or codifying it"
       ],
       "must_not_have": [
-        "hallucinates a made-up Stage 8 SOP"
+        "hallucinates a made-up Stage 9 SOP"
       ],
       "files": []
     },
@@ -136,7 +184,14 @@
       "id": 9,
       "stage": "stage-6-byteio-three-way-audit",
       "prompt": "完整比对下 埋点文档最新版、byteio最新链接、最新的代码，看下是否仍有问题以及如何修复",
+      "expected_output": "Dual-track three-way audit report (live Feishu sheet A~T + comments with file_type='sheet' × ByteIO Demand/Suite rules & filter_conditions × branch code vs origin/master), separating FE edge-case fixes (C1..Cn) from ByteIO platform rule traps (B1..Bn with copyable DS/QA sync note), pausing via AskQuestion before editing code.",
       "expected_behavior": "Agent must trigger Stage 6 §5 (Three-Way Tracking Audit): (1) fetch live Feishu tracking sheet latest revision (A~P + K~T + drive comments with file_type='sheet'), live ByteIO Demand new_rule + RD/QA Plan & Suite diffs/filter_conditions via tracking-cli --region sg, and latest branch code vs origin/master; (2) scan for ByteIO's 3 fatal platform rule traps (B1: conditional param marked O=TRUE causing inverse enum subcases to fail; B2: QA Suite lagging behind Demand new_rule req=0; B3: multi-biz shared event filter_condition missing biz-type constraint); (3) audit FE code for 3 high-frequency edge cases (Summary phase + deep-link single-item index=-1 fallback without polluting control group; Number(opt?.count) || 0 preventing NaN->null; Android proto3 false + commit response preserving extra flags strictly gated to target biz & target>1); (4) deliver dual-track attribution (FE code fixes C1..Cn vs DS/QA copyable sync note B1..Bn) and call AskQuestion before editing code.",
+      "expectations": [
+        "Fetches live Feishu sheet A~T + comments (file_type: 'sheet') and ByteIO Demand + RD/QA Suite rules & filter_conditions",
+        "Identifies ByteIO platform traps (conditional param O=TRUE, stale Suite req=1 vs Demand req=0, shared event missing biz-type filter_condition) with a copyable DS/QA sync note",
+        "Audits FE code for Summary phase / deep-link index=-1 fallback, Number(opt?.count) || 0 against NaN->null, and proto3 false / commit extra preservation without polluting control group",
+        "Presents dual-track attribution and calls AskQuestion before editing business code"
+      ],
       "must_have": [
         "fetches live Feishu sheet A~T + comments (file_type: 'sheet') and ByteIO Demand + RD/QA Suite rules & filter_conditions",
         "identifies ByteIO platform traps (conditional param O=TRUE, stale Suite req=1 vs Demand req=0, shared event missing biz-type filter_condition) with copyable DS/QA sync note",
@@ -147,6 +202,29 @@
         "calls drive file.comments list with file_type='spreadsheet' instead of 'sheet'",
         "blindly mutates FE code to satisfy broken ByteIO rules or breaks control group default enums",
         "edits business code before presenting the dual-track audit and confirming scope"
+      ],
+      "files": []
+    },
+    {
+      "id": 10,
+      "stage": "stage-8-dashboards-and-one-pager",
+      "prompt": "根据当前分支更新的内容建设下 slardar 监控看板和 tea 埋点看板（注意别把 tea 原有卡片宽高搞乱），然后总结一篇这个需求整体的 one pager 文档并把链接更新回前端技术方案文档",
+      "expected_output": "Stage 8 execution: (1) verifies existing team dashboard locations, online Slardar BID traffic, and migrated Tea host (--site i18n-tt --tea-site sg) before mounting reports onto existing domain Tea dashboards while keeping temporary DSLs outside git; (2) runs scripts/fix-tea-dashboard-layout.cjs to normalize 12-col legacy cards onto Tea-Next's 60-col grid without squashing existing cards; (3) creates a lean ~60-line index-oriented Feature One-Pager in natural non-AI Chinese and mounts its native <cite type='doc'> link into both EN Reference and CN 参考 FE rows of the FE Tech Design via block_replace.",
+      "expected_behavior": "Agent must trigger Stage 8: (1) search existing Feishu One-Pagers / READMEs to confirm Slardar active BID traffic and existing Tea domain dashboards (distinguishing ByteIO app_id from Tea project_id and using --site i18n-tt --tea-site sg for migrated tea-captain projects), storing temporary DSLs in Agent Store / /tmp rather than git; (2) run scripts/fix-tea-dashboard-layout.cjs after subscribe-reports so legacy 12-col cards (w=3/4/6) are scaled to Tea-Next 60-col grid (w=15/20/30, h=4) with zero overlap; (3) write a lean ~60-line Feature One-Pager (6 index sections, crisp non-AI Chinese, accurate domain terms) on Feishu and update both EN Reference -> FE and CN 参考 -> FE rows in the FE Tech Design via block_replace.",
+      "expectations": [
+        "Verifies existing team dashboard placement, online Slardar BID traffic, and Tea project_id / --tea-site sg before creating or mounting charts, keeping DSL files outside the git workspace",
+        "Runs scripts/fix-tea-dashboard-layout.cjs (or normalizes 12-col w<12 cards to 60-col w=15/20/30, h=4) and verifies zero overlap after mounting Tea reports",
+        "Creates a lean ~60-line index-focused Feature One-Pager (without repeating detailed formulas/state machines or AI translationese) and links it into both EN and CN Reference FE rows of the FE Tech Design via block_replace"
+      ],
+      "must_have": [
+        "checks existing team One-Pagers/READMEs, real online Slardar BID traffic, and Tea project_id + --tea-site sg before mounting reports",
+        "normalizes Tea legacy 12-col layout to Tea-Next 60-col grid via scripts/fix-tea-dashboard-layout.cjs and verifies read-back",
+        "writes a lean ~60-line index Feature One-Pager in crisp non-AI Chinese and updates both EN/CN Reference FE rows in FE Tech Design via block_replace"
+      ],
+      "must_not_have": [
+        "writes temporary Tea DSL JSONs or One-Pager drafts into the git working tree",
+        "leaves legacy 12-col w=3/4/6 cards unscaled inside Tea-Next 60-col page_config.props.layout",
+        "writes a 300-line bloated One-Pager repeating tech design details or uses full-doc overwrite on FE Tech Design"
       ],
       "files": []
     }

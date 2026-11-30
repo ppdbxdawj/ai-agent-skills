@@ -25,14 +25,7 @@ Follow this file strictly when 疆疆 asks for a `prd review` or provides a Feis
   LARKSUITE_CLI_NO_UPDATE_NOTIFIER=1 LARKSUITE_CLI_NO_SKILLS_NOTIFIER=1 \
     lark-cli docs +fetch --as user --doc "<PRD_URL>" --detail with-ids
   ```
-- **严禁使用 Chrome AppleScript 抓取飞书文档 DOM**。
-- **权限缺失处理**：
-  - 若报 `token_missing` / `need_user_authorization`，立即按 `lark-shared` split-flow 发起授权：
-    ```bash
-    LARKSUITE_CLI_NO_UPDATE_NOTIFIER=1 LARKSUITE_CLI_NO_SKILLS_NOTIFIER=1 \
-      lark-cli auth login --domain docs --domain drive --domain wiki --no-wait --json
-    ```
-  - 在 `/tmp` 下用 `lark-cli auth qrcode "<verification_url>" --output "lark_auth_qr.png"` 生成二维码 PNG，将原始链接 + 二维码图片展示给疆疆，等疆疆回复已授权后再执行 `lark-cli auth login --device-code <device_code>`。
+- **严禁使用 Chrome AppleScript 抓取飞书文档 DOM**；若报 `token_missing` / `need_user_authorization`，按 [`SKILL.md` §1 铁律 4](../SKILL.md#1-核心铁律--core-rules) 发起 `lark-cli auth login --no-wait --json` + `auth qrcode`（split-flow 授权）。
 - **文档内嵌素材下钻**：
   - PRD 中包含原型图 / 设计图（`<img token="...">`）时，用 `lark-cli docs +media-preview --as user --token <token> --output ...` 拉取并查看图片内容，不能漏看图中的 UI/文案细节。
   - PRD 中包含嵌入电子表格（`<sheet>`）或多维表格（`<bitable>`）时，提取 token 切 `lark-sheets` / `lark-base` 读取。

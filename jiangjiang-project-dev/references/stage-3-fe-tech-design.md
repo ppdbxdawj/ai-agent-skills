@@ -36,7 +36,7 @@ Follow this file strictly when 疆疆 asks to write the Frontend Technical Desig
    - `<h1>Reference</h1>`（中文：`<h1>参考</h1>`）
      - **【强制拉取 Meego 真实节点负责人】**：填写 `POC` 列前，必须用 `internal-cli --json meego workitem get --url "<meego_url>" --fields '["_all"]'` 与 `internal-cli --json meego node get --url "<meego_url>"` 拉取该需求 Meego 的 `role_members` 和各节点真实负责人（PM、UI/UE、Server、iOS、Android、FE、QA、UX Writer 等），再用 `lark-cli contact +search-user` 转成飞书原生 `<cite type="user" user-id="ou_xxx">` 标签写入；**严禁**沿用其他需求的旧模板名单或凭印象猜人。若 `internal-cli meego` 未登录，走 `internal-cli --json meego login --begin --qr-image ./meego_qr.png` 发链接和二维码请疆疆扫码。`[疆疆 added 2026-11-04]`
      - **【强制拉取 Reference 关联文档与内嵌表】**：`Reference` 中引用的所有飞书文档（PRD、服务端技术方案、DW 埋点、UXW Content Tracker 等）必须重新 fetch 最新版本；若文档内含 `<sheet>` / `<bitable>` 或指向电子表格，必须用 `lark-cli drive +inspect` + `lark-cli sheets +workbook-info` / `+csv-get` 下钻读取对应子表，并用原生 `<cite type="doc">` 挂载链接。`[疆疆 added 2026-11-04]`
-     - 完整行项：`PRD`、`Figma`、`Server`、`iOS`（独立行）、`Android`（独立行）、`FE`（写：`本文（人看）｜ <cite type="doc"> FE Plan（AI 看）｜ MR 链接`）、`Data / DS`、`Content / UXW`、`QA`、`Meego`、`Starling`、`Package name`、`Branch name`、`SCM`、`Roma 投放集合`、`Code baseline`。
+     - 完整行项：`PRD`、`Figma`、`Server`、`iOS`（独立行）、`Android`（独立行）、`FE`（写：`本文（人看）｜ <cite type="doc"> FE Plan（AI 看）｜ MR 链接`；若 Stage 8 产出了需求总览 One-Pager，同步补挂 `<cite type="doc"> One Pager`）、`Data / DS`、`Content / UXW`、`QA`、`Meego`、`Starling`、`Package name`、`Branch name`、`SCM`、`Roma 投放集合`、`Code baseline`。
    - `<h1>The flow chart</h1>`（中文：`<h1>状态流转</h1>`；`<whiteboard type="mermaid" path="@flow.mmd"></whiteboard>`，**不要**在画板下方再用一段长文字把时序图复述一遍）
    - `<h1>Schedule</h1>`（中文：`<h1>排期</h1>`）
      - **【内部估时规则 — 严禁把计算公式或倍数写进文档正文】**：先评估各模块纯开发基准耗时，落入文档时**每个模块开发估时按 `基准 × 3` 填写**；**联调时间至少 `2pd`（`≥ 2pd`）**；**整体再加 `20%` 的 buffer 时间**（文档里只呈现最终算好的数字，例如 `总估时：8pd（4.5pd 开发 + 2pd 联调 + 1.5pd buffer）`，绝对不要在文档中出现“×3”或“+20%”等内部规则字样）。`[疆疆 added 2026-10-29]`
@@ -62,8 +62,8 @@ Follow this file strictly when 疆疆 asks to write the Frontend Technical Desig
 - **底层规则源（必读）**：
   - [`~/.cursor/skills/jiangjiang-coding/references/plan-writing.md`](../../jiangjiang-coding/references/plan-writing.md)（AI 编码计划书写规则：Done Definition、Non-goals、Code Map、小步可验 Steps、Verification Plan、Risks、Review Checklist，以及复杂 plan 交付前跑 `ce-doc-review`）
   - [`~/.cursor/skills/jiangjiang-coding/references/communication-and-docs.md`](../../jiangjiang-coding/references/communication-and-docs.md)（标题不编号、少空行、反 AI 风）
-- **仓库实例参考模板**：
-  - 仓库根目录 `music-gift-tier2-label-fe-plan.md`、`songs-of-live-arena-fe-plan.md`、`gallery-champion-duplicate-gifts-fe-plan.md`（在 `plan-writing.md` 标准模板上增加了 `## 排期` 与带 `阻塞 (Y/N)` 列的 `## 提测准入用例` 表）
+- **仓库实例参考模板**（在 `live_revenue_monorepo` 内可按需参考）：
+  - 仓库根目录既有 `*-fe-plan.md`（如 `music-gift-tier2-label-fe-plan.md`、`songs-of-live-arena-fe-plan.md`、`gallery-champion-duplicate-gifts-fe-plan.md`；在 `plan-writing.md` 标准模板上增加了 `## 排期` 与带 `阻塞 (Y/N)` 列的 `## 提测准入用例` 表）
 
 ### 3.2 固定章节与双端同步要求
 1. **本地落盘**：在仓库根目录创建 `<feature>-fe-plan.md`，首段注明技术方案飞书链接、代码基线、PRD 版本与 Meego 链接。
