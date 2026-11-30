@@ -40,8 +40,11 @@ Read this when writing technical write-ups, weekly reports, design docs, review 
   Run a humanizer pass before sharing.
 - **不要"流水线 / 链路"这类抽象词**，需要时换成"端到端生产链路"或更具体的环节描述。  
   Replace "流水线" / "链路" with concrete pipeline stage names.
-- **技术分享 / 技术文档去 AI 腔不等于过度白话和冗余**：「说人话」是指主谓宾清楚、结论先行、句式克制平实，避免矫枉过正写成口水话或江湖俗语（如"翻车 / 掉头发 / 一把梭 / 死穴 / 备胎 / 十万八千里 / 蹭蹭往上涨"）；同时砍掉章节开头的空泛过渡铺垫和跨段同义复述，段首直接给工程判断、约束与量化结果。`[疆疆 added 2026-11-30 (cross-project)]`  
-  Plain-spoken technical writing means crisp, restrained engineering prose — don't overcorrect anti-AI rules into chatty slang or exaggerated idioms, and cut throat-clearing transitions and cross-section repetition so every paragraph leads directly with engineering trade-offs and measurable outcomes.
+- **技术分享 / 技术文档要地道自然的中文：既不走江湖口水话，也绝不退回中文 AI 公文翻译腔**：
+  1. 不要矫枉过正写成口水俗语（如"翻车 / 掉头发 / 一把梭 / 死穴 / 备胎 / 十万八千里 / 蹭蹭往上涨"）；
+  2. 更不要为了"显正式"退回中文大模型特有的公文翻译腔——严禁满篇`四字词：动宾对仗短语`冒号标题、严禁欧化介词框与半文言排比（如"将…交付为… / 横亘着… / 在…之上构建… / 承载于 / 均存在 / 以 X 拦截…以 Y 熔断…"）、严禁给本来就很清楚的列表项强塞`**职责边界：**`式机械加粗前缀、严禁滥用破折号`——`和章节下的一句话复读导语；
+  3. 用自然的现代汉语动词和有呼吸感的长短句直接把前因后果、取舍与量化结果讲明白。`[疆疆 updated 2026-11-30 (cross-project)]`  
+  Write natural, idiomatic Chinese engineering prose — avoid both chatty street slang AND stiff Chinese LLM bureaucratic/translationese patterns (no wall-to-wall `Label: Parallel Noun Phrase` colon headings, no `将…交付为 / 在…之上构建 / 以 X 动词 Y` translationese or classical parallelisms, no synthetic `**Category:**` prefixes on self-explanatory bullets, no `——` spam, and no 1-line header-restatement warm-ups).
 
 ## 内容深度
 
