@@ -8,11 +8,11 @@ description: |
   "开始撰写前端技术方案"、"从远端 master 切分支按 plan 开发"、"重新拉取服务端 idl 看看够不够"、"技术评审逐字稿/读方案评论"、
   "埋点评审逐字稿/埋点文档"、"完整比对埋点文档最新版、byteio、最新代码"、"部署到 ppe / 看不到新 UI / 测试用例遗漏 / rebase 后全量检查"、
   "建设埋点看板和监控 / slardar 看板和个人报警(不上升领导只发给我) / tea 看板排布宽高奇怪 / 总结需求 one pager"、
-  "写中文合入说明 / 合入了走线上回归用什么流程 / 确认线上发的包和测试包一致 / 这些流水线能不能做正式环境 did 离线包测试 / 清理副作用 / spark aio 能不能先发 row 和 eu"、"按项目开发流程走第 X 步"。
+  "写中文合入说明 / 合入了走线上回归用什么流程 / 确认线上发的包和测试包一致 / 这些流水线能不能做正式环境 did 离线包测试 / 清理副作用 / spark aio 能不能先发 row 和 eu / 为啥失败能不能直接发最新的master"、"按项目开发流程走第 X 步"。
 license: MIT
 metadata:
   author: 疆疆
-  version: "0.10.0"
+  version: "0.10.1"
   tags:
     - workflow
     - prd-review
@@ -75,7 +75,7 @@ Governs project development across strictly isolated stages (`Stage 1` ~ `Stage 
 - **Stage 3 vs Stage 4**：Stage 3 严守**「人看飞书方案（无内部行号/估时公式）+ AI 看 `<feature>-fe-plan.md`（本地 + 飞书互链）」双产物**，不动业务源码；Stage 4 从 `origin/master` 切新分支严格按 Plan 预期文件列表实现并通过验证门禁，未获指令不 `commit / push`。
 - **Stage 5 vs Stage 6**：Stage 5 讨论拆包/复用时未获拍板不改代码，方案变更严守**「先改飞书方案与 FE Plan、再改代码」**，评论回复先经疆疆审核；Stage 6 做「飞书埋点表 × ByteIO × 代码」三方对账时**先出双轨归因报告 + `AskQuestion` 确认范围**，不盲改前端代码替平台规则背锅。
 - **Stage 7 vs Stage 8**：Stage 7 `rebase origin/master` 后须逐行核对自动合并文件并派发**并行独立只读 `explore` 子 Agent** 分包对抗走查；Stage 8 建 Slardar/Tea 看板前**先核验既有项目落点与线上真实流量 `bid` / 迁移域名**，个人功能级 Slardar 报警锁死 `P2` + 仅本人飞书私聊（零群聊/零 `callback_url` 升级，不动存量公共规则），挂载 Tea 既有看板后必跑 60 列布局校验脚本，One-Pager 保持 ~60 行薄索引并双向挂回前端技术方案，绝不往 Git 工作区写临时文件。
-- **Stage 8 vs Stage 9**：Stage 9 承接 MR 合入与线上单发布单全流程——批量同步 Starling 必检 `git diff --stat` 防老包被清空；MR 合入 `master` 后改建「单发布单」并做「MR × 测试 Gecko × 线上单」三方对齐；严守线上 `CUSTOM` 假绿漏发排查与 **Hybrid Gecko 无 `0% + DID` 节点（点审即自动放量 + 全量 CDN）** 防事故红线；「清理副作用」须先验 commit 祖先并确认，Bits 标红先查底层 Spark AIO 与 CN/US-TTP SCM 状态，绝不盲目重跑。
+- **Stage 8 vs Stage 9**：Stage 9 承接 MR 合入与线上单发布单全流程——批量同步 Starling 必检 `git diff --stat` 防老包被清空；MR 合入 `master` 后改建「单发布单」并做「MR × 测试 Gecko × 线上单」三方对齐；**建单后触发 Stage 2 前必调 `GetPipeline` 预检全部子流水线编排**（防 `CUSTOM` 退回 `SCM编译` 假绿漏发，识别 **Hybrid Gecko 无 `0% + DID` 节点** 及 `US-TTP` `同步代码Commit到TTP` 待交互卡点）；「清理副作用」与延后重跑须先验 `git merge-base` / 包路径 `git diff`，Bits 标红先查底层 Spark AIO（区分 `SIGABRT` 自动重试与 `0% + DID` 1 小时轮询超时假红）及真实 SCM 日志，绝不盲目重跑或轻信平台假报错 Prompt 改 `master`。
 
 ---
 

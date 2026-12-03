@@ -52,6 +52,10 @@
     "should_trigger": true
   },
   {
+    "query": "平台报 Spark build configuration validation failed（Error details: Retry/assets/error.png），你看下发布单流水线为啥失败，能不能直接发最新的 master",
+    "should_trigger": true
+  },
+  {
     "query": "线上报警群刚报了 tiktok_live_tt_live_lynx_gift_gallery_main 过去 15 分钟 JS Error 突增，帮我用 slardar 查一下报错堆栈和受影响版本做个 RCA",
     "should_trigger": false
   },
