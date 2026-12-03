@@ -1,17 +1,18 @@
 ---
 name: jiangjiang-project-dev
 description: |
-  工作项目研发全流程分阶段工作流（PRD评审→评审复盘→技术方案/FE Plan→切分支实现→技术评审/IDL→埋点与ByteIO对账→PPE/QA/合码走查→Slardar/Tea看板与One-Pager）。
-  严格按 Stage 1~8 阶段隔离执行，禁止跨阶段抢跑或脑补未定义的 Stage 9+。
-  当疆疆提到以下场景或给出对应产物（飞书 PRD、评审逐字稿、技术方案评论、服务端 IDL MR、埋点表、ByteIO 需求/测试计划、BITS 开发任务/测试用例、Slardar/Tea 看板、需求汇总 One-Pager）时触发：
+  工作项目研发全流程分阶段工作流（PRD评审→评审复盘→技术方案/FE Plan→切分支实现→技术评审/IDL→埋点与ByteIO对账→PPE/QA/合码走查→Slardar/Tea看板与One-Pager→合入主干与线上单发布单/DID灰度发布）。
+  严格按 Stage 1~9 阶段隔离执行，禁止跨阶段抢跑或脑补未定义的 Stage 10+。
+  当疆疆提到以下场景或给出对应产物（飞书 PRD、评审逐字稿、技术方案评论、服务端 IDL MR、埋点表、ByteIO 需求/测试计划、BITS 开发任务/测试用例、Slardar/Tea 看板、需求汇总 One-Pager、合入说明/单发布单/线上 DID 离线包测试/Spark AIO 与 Hybrid Gecko 发布排障）时触发：
   "prd review"、"看下这个需求代码更改计划/待确认点/文档评论"、"这是 prd 评审逐字稿，更新问题和方案"、
   "开始撰写前端技术方案"、"从远端 master 切分支按 plan 开发"、"重新拉取服务端 idl 看看够不够"、"技术评审逐字稿/读方案评论"、
   "埋点评审逐字稿/埋点文档"、"完整比对埋点文档最新版、byteio、最新代码"、"部署到 ppe / 看不到新 UI / 测试用例遗漏 / rebase 后全量检查"、
-  "建设埋点看板和监控 / slardar 看板和个人报警(不上升领导只发给我) / tea 看板排布宽高奇怪 / 总结需求 one pager"、"按项目开发流程走第 X 步"。
+  "建设埋点看板和监控 / slardar 看板和个人报警(不上升领导只发给我) / tea 看板排布宽高奇怪 / 总结需求 one pager"、
+  "写中文合入说明 / 合入了走线上回归用什么流程 / 确认线上发的包和测试包一致 / 这些流水线能不能做正式环境 did 离线包测试 / 清理副作用 / spark aio 能不能先发 row 和 eu"、"按项目开发流程走第 X 步"。
 license: MIT
 metadata:
   author: 疆疆
-  version: "0.9.1"
+  version: "0.10.0"
   tags:
     - workflow
     - prd-review
@@ -23,13 +24,14 @@ metadata:
     - qa-audit
     - observability-dashboard
     - one-pager
+    - online-release
     - live-revenue-monorepo
 ---
 
 # 疆疆项目开发工作流 | Jiangjiang Project Dev Workflow
 
-管理日常工作项目从 PRD 评审到上线前看板与 One-Pager 收口的分阶段研发流程。核心原则是：**阶段严格隔离（Strict Stage Isolation）**、**按需精读单阶段细则（Lazy-Load Reference）** 与 **禁止脑补未定义阶段（No Hallucinated Stages）**。  
-Governs project development across strictly isolated stages (`Stage 1` ~ `Stage 8`), loading only the active stage's reference file and never hallucinating undefined stages (`Stage 9+`).
+管理日常工作项目从 PRD 评审到合入主干、线上回归与 DID 灰度发布的分阶段研发流程。核心原则是：**阶段严格隔离（Strict Stage Isolation）**、**按需精读单阶段细则（Lazy-Load Reference）** 与 **禁止脑补未定义阶段（No Hallucinated Stages）**。  
+Governs project development across strictly isolated stages (`Stage 1` ~ `Stage 9`), loading only the active stage's reference file and never hallucinating undefined stages (`Stage 10+`).
 
 ---
 
@@ -38,9 +40,9 @@ Governs project development across strictly isolated stages (`Stage 1` ~ `Stage 
 1. **阶段严格区分（Strict Stage Boundaries）**
    - 触发哪一阶段，就**只交付该阶段的动作与产物**；未收到明确指令前停在当前阶段交付物，不抢跑改业务代码、不擅自建下游文档、不擅自 `commit / push`。
 2. **强制按需读取对应 Reference（Mandatory Lazy-Load）**
-   - 本 `SKILL.md` 仅做阶段路由与跨阶段边界防串味；命中具体 Stage 后，**动手前必须先 `Read` 对应的 `references/stage-X-*.md`**，切勿只看路由表凭印象执行，也不要一次预读全部 8 个文件。
+   - 本 `SKILL.md` 仅做阶段路由与跨阶段边界防串味；命中具体 Stage 后，**动手前必须先 `Read` 对应的 `references/stage-X-*.md`**，切勿只看路由表凭印象执行，也不要一次预读全部 9 个文件。
 3. **不脑补未定义阶段（No Hallucinated Stages）**
-   - `Stage 9+` 仅保留占位；若被触发，先向疆疆确认具体步骤要求，再沉淀为新 `references/stage-X-*.md` 并补齐 `evals/`。
+   - `Stage 10+` 仅保留占位；若被触发，先向疆疆确认具体步骤要求，再沉淀为新 `references/stage-X-*.md` 并补齐 `evals/`。
 4. **飞书文档铁律（Feishu via `lark-cli` Only）**
    - 所有飞书链接（`example.feishu.cn` / `feishu.cn`）一律走 `lark-cli`（`--as user`）；若报 `token_missing` / `need_user_authorization`，执行 `lark-cli auth login --domain docs --domain drive --domain wiki --no-wait --json` + `lark-cli auth qrcode` 发链接与二维码（split-flow），**严禁**用 Chrome AppleScript 抓取飞书 DOM。
 
@@ -60,7 +62,8 @@ Governs project development across strictly isolated stages (`Stage 1` ~ `Stage 
 | **Stage 6: 埋点评审、落地与 ByteIO 对账**<br>（Tracking & ByteIO 3-Way Audit） | 「埋点评审逐字稿 + 埋点表」、「客户端埋点补进方案并 at 客户端」、「完整比对埋点文档、byteio、最新代码」 | ✅ Active | [`references/stage-6-tracking-review.md`](references/stage-6-tracking-review.md) |
 | **Stage 7: PPE 联调、QA 对账与合码前走查**<br>（PPE Deploy, QA Audit & Rebase Gate） | 「部署到 ppe」、「为什么没发布包 / 看不到新 UI」、「看下测试用例脑图遗漏」、「rebase origin master 后全量检查」 | ✅ Active | [`references/stage-7-deploy-qa-and-premerge-audit.md`](references/stage-7-deploy-qa-and-premerge-audit.md) |
 | **Stage 8: 监控埋点看板与 One-Pager 收口**<br>（Slardar/Tea Dashboards, Personal Alarms & One-Pager） | 「看下怎么建设埋点看板和监控（slardar + tea）」、「slardar 报警不要上升到领导，发给我就行」、「tea 看板排布宽高奇怪」、「总结需求整体的 one pager 并更新到技术方案」 | ✅ Active | [`references/stage-8-dashboards-and-one-pager.md`](references/stage-8-dashboards-and-one-pager.md) |
-| **Stage 9+: 后续阶段**<br>（如灰放量实验复盘等，待定义） | 「按项目开发流程走第 9 步」等 | ⏸️ TBD（勿脑补） | 先向疆疆确认具体做法后再落入本 Skill |
+| **Stage 9: 合入主干、单发布单与线上 DID 灰度发布**<br>（Master Merge, Single Release Ticket & Online DID Rollout） | 「同步 starling 并写中文合入说明」、「合入了开始走线上回归用什么流程」、「确认线上发的包和测试包一致」、「这些流水线能不能做正式环境 did 离线包测试 / whitelist 是不是 did」、「清理副作用 / spark aio 能不能先发 row 和 eu / 查 scm 流水线报错」 | ✅ Active | [`references/stage-9-merge-and-online-release.md`](references/stage-9-merge-and-online-release.md) |
+| **Stage 10+: 后续阶段**<br>（如全量后实验数据复盘与下线清理等，待定义） | 「按项目开发流程走第 10 步」等 | ⏸️ TBD（勿脑补） | 先向疆疆确认具体做法后再落入本 Skill |
 
 ---
 
@@ -72,6 +75,7 @@ Governs project development across strictly isolated stages (`Stage 1` ~ `Stage 
 - **Stage 3 vs Stage 4**：Stage 3 严守**「人看飞书方案（无内部行号/估时公式）+ AI 看 `<feature>-fe-plan.md`（本地 + 飞书互链）」双产物**，不动业务源码；Stage 4 从 `origin/master` 切新分支严格按 Plan 预期文件列表实现并通过验证门禁，未获指令不 `commit / push`。
 - **Stage 5 vs Stage 6**：Stage 5 讨论拆包/复用时未获拍板不改代码，方案变更严守**「先改飞书方案与 FE Plan、再改代码」**，评论回复先经疆疆审核；Stage 6 做「飞书埋点表 × ByteIO × 代码」三方对账时**先出双轨归因报告 + `AskQuestion` 确认范围**，不盲改前端代码替平台规则背锅。
 - **Stage 7 vs Stage 8**：Stage 7 `rebase origin/master` 后须逐行核对自动合并文件并派发**并行独立只读 `explore` 子 Agent** 分包对抗走查；Stage 8 建 Slardar/Tea 看板前**先核验既有项目落点与线上真实流量 `bid` / 迁移域名**，个人功能级 Slardar 报警锁死 `P2` + 仅本人飞书私聊（零群聊/零 `callback_url` 升级，不动存量公共规则），挂载 Tea 既有看板后必跑 60 列布局校验脚本，One-Pager 保持 ~60 行薄索引并双向挂回前端技术方案，绝不往 Git 工作区写临时文件。
+- **Stage 8 vs Stage 9**：Stage 9 承接 MR 合入与线上单发布单全流程——批量同步 Starling 必检 `git diff --stat` 防老包被清空；MR 合入 `master` 后改建「单发布单」并做「MR × 测试 Gecko × 线上单」三方对齐；严守线上 `CUSTOM` 假绿漏发排查与 **Hybrid Gecko 无 `0% + DID` 节点（点审即自动放量 + 全量 CDN）** 防事故红线；「清理副作用」须先验 commit 祖先并确认，Bits 标红先查底层 Spark AIO 与 CN/US-TTP SCM 状态，绝不盲目重跑。
 
 ---
 
