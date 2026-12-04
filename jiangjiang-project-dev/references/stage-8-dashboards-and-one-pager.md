@@ -62,8 +62,8 @@ Follow this file strictly when 疆疆 asks to set up Slardar & Tea observability
      4. **`送礼入口与埋点`**：有效 `gift_enter_from` 列表、本期新增埋点事件名，以及 DS 埋点表与 ByteIO 测试计划直达链接；
      5. **`看板与监控`**：Tea 业务看板链接 + Slardar 专项看板、本次新增专属报警规则直链与各包核心指标看板链接；
      6. **`测试与发布`**：BITS 开发任务、上线前需发布到线上的新建/改参 Spark 短链与 Roma 投放集合、测试重置工具与 MIS 白名单、Libra 实验 Flight。
-2. **书面工程语态与术语保真（反 AI 腔）**：
-   - 严格执行 [`communication-and-docs.md`](../../jiangjiang-coding/references/communication-and-docs.md) 的文风规则：不用口语黑话，也剔除生硬翻译腔与四字电报词（如避免“已新增挂载联动报表 / 全量真机上报验证 / 单发 / 针对…的主播”），业务术语沿用团队真实叫法（如 `normal_gifts` 写“普通礼物”而非生硬回译“经典礼物”）。
+2. **书面工程语态、术语保真与排版克制（反 AI 腔 & 少用 `<code>`）**：
+   - 严格执行 [`communication-and-docs.md`](../../jiangjiang-coding/references/communication-and-docs.md) 的文风与排版规则：不用口语黑话，剔除生硬翻译腔与四字电报词（如避免“已新增挂载联动报表 / 全量真机上报验证 / 单发 / 针对…的主播”），业务术语沿用团队真实叫法（如说“普通礼物”而非生硬回译“经典礼物”）；**飞书 One-Pager 中严禁滥用 `<code>` 标签**（日期、版本号、单号/报警 ID、UI 文案、链接文字、工程包/短链列及数据汇总里的状态枚举一律用普通文本与自然中文，不刷满屏灰底胶囊框）。
 3. **落盘与双向互链收口**：
    - 用 `lark-cli docs +create --as user --parent-position my_library` 创建飞书文档（并在个人 Agent Store 留存一份 `.md` 备份，不写入仓库根目录以免污染 Git）；
    - 创建后，若疆疆要求或进入收口阶段，用 `lark-cli docs +update --as user --command block_replace` 将 `<cite type="doc" doc-id="<one_pager_token>" file-type="docx"></cite>` 同步补入**飞书前端技术方案**的英文 `Reference` → `FE` 行与中文 `参考` → `FE` 行（严禁全量 `overwrite` 破坏评论锚点），并 `docs +fetch` 回读确认。

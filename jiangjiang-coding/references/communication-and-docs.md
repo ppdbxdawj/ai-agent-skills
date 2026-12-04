@@ -16,6 +16,8 @@ Read this when writing technical write-ups, weekly reports, design docs, review 
   Don't sprinkle blank lines between continuous content.
 - **核心数据不用表格**：表格留给真正多列对照的内容；趋势 / 关键数字 / 结论用叙述。  
   Reserve tables for genuine multi-column comparisons; lead with narrative for key numbers.
+- **克制使用行内 `<code>` / 反引号，严禁满篇灰底胶囊标签**：在飞书文档、One-Pager、对外总结与数据表里，行内 `<code>` 会渲染成高对比度的灰底小框，滥用会让段落和表格碎成视觉噪音。**日期时间、版本号、单号/报警 ID、数值与比较符、UI 按钮/标签文案、分支名、表格整列的包名/短链名（尤其 `<a>` 链接内部）一律用普通文本**；数据汇总里优先把底层枚举值（如 `team_up_start`、`timeout_close`）转成自然中文说明（如“开启放大态”“超时关闭”），避免满屏灰底代码块。`[疆疆 added 2026-12-04 (cross-project)]`  
+  Restrain inline `<code>` / backticks in Feishu docs, One-Pagers, and outward-facing summaries: never wrap dates/times, version numbers, ticket/alarm IDs, numeric values, UI copy, branch names, whole table columns, or link text (`<a><code>...</code></a>`) in `<code>`, and translate raw enum keys into natural language in data summaries rather than littering paragraphs and tables with gray inline-code pills.
 
 ## 视角与署名
 
