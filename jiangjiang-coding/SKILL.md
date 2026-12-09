@@ -130,14 +130,18 @@ This skill is not the harness; it is the **policy + memory** layer riding on top
 
 下面多数条目是把本 skill 已散落各处的 AI-native 习惯**点名收拢**（带 cross-link），少数是新增。
 
-- **Context / token 是预算，按需取** — 能用代码 / 配置 / 规则解决的判断（状态、定时、校验、规则匹配）不丢给 LLM（见 [`architecture-and-data.md` 服务 / 节点设计](references/architecture-and-data.md#服务--节点设计)）；reference 渐进式按需读（§3 + §4.3），不要把整个知识库塞进每轮；长调研 / 架构对比拆独立 doc 再链接（见 [`communication-and-docs.md` 大文档协作节奏](references/communication-and-docs.md#大文档协作节奏)）。  
-  Treat context / tokens as a budget: don't burn the model on what code or config can decide; load references lazily; split long research into linked docs.
-- **子 agent / 并行委派纪律** — 宽泛探索、彼此独立、可并行的活拆给 sub-agent 并行跑；**定点查找 / 单文件改动 inline 做**，不要为一个 needle 起一个 agent。多 agent "公司化"协作范式见 [`tianji-agent.md`](references/tianji-agent.md#多角色团队工作流公司模型-)。`[疆疆 added 2026-06-20 (cross-project)]`  
-  Delegate broad / parallelizable / independent work to sub-agents; keep needle lookups and single-file edits inline. Don't spawn an agent per trivial query.
+- **L0 复杂度分级分流（Fast Track vs. Spec Track）** — 不搞一刀切流程税：≤2 个文件的明确小改 / 修 Bug 走 **Fast Track**（跳过重 Spec 与子 Agent 编排，直接走 `.mdc` 护栏 → 改代码 → 跑验证门禁）；跨模块新能力 / 多方案分叉走 **Spec Track**（Spec 契约 → 人拍板卡点 → 实现 → 零上下文 `Fresh Reviewer` 挑刺 → 证据包交付）。`[疆疆 added 2026-12-09 (cross-project)]`  
+  Route by complexity (L0 tiering): small/clear fixes take the **Fast Track** (skip heavy specs and multi-agent handoffs; run `.mdc` guards → edit → verify gate); cross-module or ambiguous features take the **Spec Track** (Spec contract → human stop-point decisions → implement → zero-context `Fresh Reviewer` → delivery proof pack).
+- **卡点协议（Stop-Points Protocol：什么才配打断人）** — 能从代码、IDL、文档查到的事实，或有安全默认值的可逆操作，**严禁问人**；只有 ① 业务目标与关键技术分叉拍板、② 对外写操作（发文档评论 / 发消息 / 改线上平台配置）、③ 不可逆覆盖或带 blocker 强推，才作为卡点提问，且已回答的卡点必须记入需求 Spec 跨阶段沿用，绝不重复问第二遍。`[疆疆 added 2026-12-09 (cross-project)]`  
+  Never interrupt the human for facts discoverable from code/IDL/docs or reversible actions with safe defaults. Only stop for: (1) business/architectural forks, (2) external writes (comments, messages, platform mutations), or (3) irreversible overrides — and persist answered decisions across stages so they are never asked twice.
+- **Context / token 是预算，按需取 + 外部文档一次抓取本地快照化** — 能用代码 / 配置 / 规则解决的判断（状态、定时、校验、规则匹配）不丢给 LLM（见 [`architecture-and-data.md` 服务 / 节点设计](references/architecture-and-data.md#服务--节点设计)）；reference 渐进式按需读（§3 + §4.3），不要把整个知识库塞进每轮；飞书 PRD / 技术方案 / 埋点表在需求启动时抓一次存本地快照复用，避免跨阶段反复拉远程接口；长调研 / 架构对比拆独立 doc 再链接（见 [`communication-and-docs.md` 大文档协作节奏](references/communication-and-docs.md#大文档协作节奏)）。  
+  Treat context / tokens as a budget: don't burn the model on what code or config can decide; load references lazily; snapshot external docs (PRD/specs/sheets) locally once per feature instead of re-fetching on every turn; split long research into linked docs.
+- **精简多角色编排（1 主上下文 + 2 特种子 Agent，防传话折损）** — 本地 IDE 中 `Planner -> Developer` 保持同一主会话切换（零交接折损）；仅在两处派独立子 Agent：① 前期宽泛跨包探路派并行只读 `Parallel Explorer`（定点查找 / 单文件改动 inline 做）；② 写完代码后派**零聊天历史上下文的 `Fresh Reviewer`**（只喂 `Spec + git diff + Rules` 做独立挑刺，破除主 Agent 自我合理化偏误）。需要多任务并行隔离时使用 `Git Worktree`。多 agent "公司化"协作范式见 [`tianji-agent.md`](references/tianji-agent.md#多角色团队工作流公司模型-)。`[疆疆 updated 2026-12-09 (cross-project)]`  
+  Keep `Planner -> Developer` in the same primary session to avoid lossy handoffs; spawn isolated sub-agents only for (1) broad parallel read-only exploration (`Parallel Explorer`) and (2) post-coding zero-history adversarial diff review (`Fresh Reviewer` fed only `Spec + git diff + Rules`). Use `Git Worktree` when isolating parallel tasks.
 - **Plan-first 映射到 Plan Mode** — 新链路 / 新接口 / 新表 / 新 service 先在 **Plan（只读、出方案）** 里对齐，拿到 `[通过]` 再切 Agent 落地；这是 §2「新能力先讨论方案」的 harness 版。小改 / 已明确的任务直接 Agent，不必先 Plan。`[疆疆 added 2026-06-20 (cross-project)]`  
   For genuinely new capabilities, align in Plan mode first, get `[通过]`, then switch to Agent to build. Straightforward tasks go straight to Agent.
-- **验收闸门 before "done"** — 声称完成必有落点（§2）；有 UI / 产品的走「本地启动 → 自测核心路径 → 截图自查循环」再汇报（见 [`tianji-agent.md` 产品交付清单](references/tianji-agent.md#产品交付清单)）。每一圈结束前先过 gate，再说"做完了"。  
-  Pass the verification gate before claiming done: artifacts must exist; for UI/products run boot → exercise core path → screenshot self-review loop first.
+- **验收闸门与真凭实据原则（Runtime Proof before "done"）** — 声称完成必有落点（§2）；代码完成后必须先自主跑通验证闭环（lint / typecheck / test / Spec 文件边界核对），红了先自修再汇报；联调与发布验收严守**「渲染出页面 ≠ 路由/环境/新包生效」**，必须核验实际加载的包版本、请求头（如泳道 header）与真实埋点/日志载荷（见 [`tianji-agent.md` 产品交付清单](references/tianji-agent.md#产品交付清单)）。`[疆疆 updated 2026-12-09 (cross-project)]`  
+  Pass the verification gate and self-repair loop before claiming done: run lint/typecheck/test and spec-scope checks autonomously first; for UI/staging verification, a rendered page is NOT proof of routing or package version — verify actual loaded bundle versions, request headers, and runtime tracking/log payloads.
 - **Loop 安全阀** — 探测 / 轮询 / 批量调用设次数·时间·费用上限，超限自停（见 [`pitfalls.md` API 探测设上限](references/pitfalls.md#api-探测--联调设次数上限)）；缺能力先补工具 / MCP / skill 再交付，不拿"没能力"空报告（见 [`pitfalls.md` 能力缺失](references/pitfalls.md#能力缺失先补工具再交付)）。  
   Put safety valves on the loop: cap probes / polls / batch calls by count·time·cost and auto-stop; build the missing tool / MCP / skill first instead of reporting "can't".
 - **记忆回写而非只修当次** — 每轮跑完把**跨项目**习惯按 §4 回写本 skill，让下一圈更准；**项目内**决策日志走各自的 memory（如 [`tianji-agent.md` agent/memory.md 协议](references/tianji-agent.md#agentmemorymd-协议)），两者不混。  
@@ -155,7 +159,7 @@ This skill is not the harness; it is the **policy + memory** layer riding on top
 | 数据建模、队列 / 限流、敏感配置、节点契约 / 服务拆分、资产输出格式 | [`references/architecture-and-data.md`](references/architecture-and-data.md) |
 | 写技术文档 / 周报 / 评审材料 / 给 leader 的变更说明 | [`references/communication-and-docs.md`](references/communication-and-docs.md) |
 | 写 AI coding plan / implementation plan / 技术方案 / Plan Mode 方案 | [`references/plan-writing.md`](references/plan-writing.md) |
-| 工作项目开发多阶段流程（Stage 1: PRD Review → Stage 2: 评审会复盘 → Stage 3: 前端技术方案/FE Plan → Stage 4: 切分支开发 → Stage 5: 技术评审与 IDL → Stage 6: 埋点与 ByteIO 三方对账 → Stage 7: PPE 联调/QA 对账/合码走查 → Stage 8: Slardar/Tea 看板与 One-Pager 收口 → Stage 9: 合入主干与线上单发布单/DID 灰度发布，阶段严格隔离） | [`../jiangjiang-project-dev/SKILL.md`](../jiangjiang-project-dev/SKILL.md) `[2026-12-03]` |
+| 工作项目开发多阶段流程（Stage 1: PRD Review → Stage 2: 评审会复盘 → Stage 3: 前端技术方案/FE Plan → Stage 4: 切分支开发 → Stage 5: 技术评审与 IDL → Stage 6: 埋点与 ByteIO 三方对账 → Stage 7: PPE 联调/QA 对账/合码走查 → Stage 8: Slardar/Tea 看板与 One-Pager 收口 → Stage 9: 合入主干、线上单发布单/DID 灰度与上线后日志/报警/埋点巡检，阶段严格隔离） | [`../jiangjiang-project-dev/SKILL.md`](../jiangjiang-project-dev/SKILL.md) `[2026-12-04]` |
 | 出现意料外报错、典型坑、安全 / 密钥事故 | [`references/pitfalls.md`](references/pitfalls.md) |
 
 ### 3.2 项目专用 / Project-specific
@@ -209,9 +213,13 @@ This skill is **alive** — 疆疆 keeps adding habits over time. The agent shou
 2. **确认**：
    - 显式信号词（"加到 jiangjiang-coding"、"更新 skill"、"以后都…"）→ 直接写
    - 弱信号 / 拿不准 → 先问一句「这条要不要记进 jiangjiang-coding？」再写
-3. **去重 / 归位**（**通用优先**）：
-   - 先在 `SKILL.md` + `references/` 下 `grep` 检查是否已存在或与现有冲突；
-   - 按 **§3.1（通用）** 与 **§3.2（项目专用）** 触发表就近归位（沟通习惯与跨项目通用偏好进本文件 §1 / §2；特定主题或项目独有规则进对应 `references/<topic>.md`；完全新项目/新类目则新建 `references/<topic>.md` 并在 §3 加一行，切勿同一条规则两处复写）。
+3. **去重 / 4 维根因归位（Harness Evolution Router，严禁无脑往 Prompt 堆文字）**：
+   - 当 Agent 犯错、返工或被纠正时，先按 **4 维根因分流** 决定落入 Harness 哪一层，而不是把所有问题都写成 Markdown 塞进 `SKILL.md`：`[疆疆 added 2026-12-09 (cross-project)]`
+     1. **缺业务知识 / 历史约定（Missing Domain Knowledge）** ➡️ 写入项目级 `AGENTS.md`、子包 `agent/memory.md` 或项目 reference（**§3.2**）；
+     2. **缺工具能力 / 外部连接（Missing Tooling / CLI）** ➡️ 封装脚本、补 CLI/MCP 调用或更新专项工作流 Skill；
+     3. **缺执行约束（LLM 明知故犯 / 顺手越界）** ➡️ 下沉为 **`~/.cursor/hooks/*.sh` 确定性硬拦截**或 **`.cursor/rules/*.mdc` 源码级贴身护栏**，绝不靠重复写第 3 遍 Prompt 祈祷模型听话；
+     4. **缺验证机制（改出 Bug 但交付前没测出来）** ➡️ 补单测、`scripts/verify-gate.sh` 自动化检查项或 Runtime 探针验收清单；
+     5. **跨项目通用沟通 / 软偏好** ➡️ 先在 `SKILL.md` + `references/` 下 `grep` 去重，再按 **§3.1（通用）** 与 **§3.2（项目专用）** 就近归位（切勿同一条规则两处复写）。
 4. **写入格式**：在对应 section 末尾追加一行 / 段，行尾加 `[疆疆 added YYYY-MM-DD]` 标记。
 5. **一键双库同步 + 脱敏校验 + 即时生效**：直接修改 `~/.cursor/skills/` 下对应的 skill（Cursor 实时生效），然后运行 `~/.cursor/skills/sync-skills.sh --push` 自动同步并校验推送两个 GitHub 备份库：
    - **私密原版备份**：`~/.cursor/skills-github-export/`（`https://github.com/ppdbxdawj/cursor-skills.git`，1:1 原样保留）；

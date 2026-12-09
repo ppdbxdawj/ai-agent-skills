@@ -1,9 +1,9 @@
-# Stage 9: 合入主干、单发布单创建与线上 DID 灰度发布 | Master Merge, Single Release Ticket & Online DID Rollout
+# Stage 9: 合入主干、单发布单创建、线上 DID 灰度与上线后巡检 | Master Merge, Single Release Ticket, Online DID Rollout & Post-Launch Verification
 
-`[疆疆 added 2026-12-03, updated 2026-12-03]`
+`[疆疆 added 2026-12-03, updated 2026-12-04]`
 
-当代码评审、埋点三方对账、PPE 联调与监控看板（Stage 6 ~ Stage 8）全部收敛，疆疆准备同步最终 Starling 文案、写合入说明将 MR 合入 `master`，或合入后要求走线上回归流程（创建单发布单、核对测试与线上发包是否齐全、做正式环境 DID 离线包测试、排查线上 Spark AIO / Hybrid Gecko / SCM 流水线异常与多机房发布）时，严格按本文件执行。  
-Follow this file strictly when 疆疆 prepares final Starling sync & merge notices before merging to `master`, or executes post-merge online regression (Single Release Ticket, test-vs-online package audit, production DID offline-package testing, and Spark AIO / Hybrid Gecko / SCM troubleshooting).
+当代码评审、埋点三方对账、PPE 联调与监控看板（Stage 6 ~ Stage 8）全部收敛，疆疆准备同步最终 Starling 文案、写合入说明将 MR 合入 `master`，或合入后要求走线上回归流程（创建单发布单、核对测试与线上发包是否齐全、做正式环境 DID 离线包测试、排查线上 Spark AIO / Hybrid Gecko / SCM 流水线异常与多机房发布），以及**上线放量后要求查看日志、报警、埋点线上数据并总结回填 One-Pager** 时，严格按本文件执行。  
+Follow this file strictly when 疆疆 prepares final Starling sync & merge notices before merging to `master`, executes post-merge online regression (Single Release Ticket, test-vs-online package audit, production DID offline-package testing, and Spark AIO / Hybrid Gecko / SCM troubleshooting), or runs post-launch production log / alarm / TEA tracking verification and One-Pager data wrap-up.
 
 ---
 
@@ -83,9 +83,33 @@ Follow this file strictly when 疆疆 prepares final Starling sync & merge notic
 
 ---
 
-## 5. 本阶段禁区（Non-goals of Stage 9）
+## 5. 上线放量后日志、报警与埋点全量巡检 | Post-Launch Logs, Alarms & TEA Tracking Verification
+
+`[疆疆 added 2026-12-04]`
+
+当功能正式上线或开启实验放量后，疆疆要求「看一下之前的日志或者报警或者埋点，现在已经上线了，线上有没有相关的数据」时，联动 **TEA（`internal-cli tea`）+ Slardar（`internal-cli slardar web`）** 执行全链路三路巡检：
+
+1. **TEA 全链路埋点核验与抽样/属性避坑（`internal-cli --json tea analysis event --tea-site sg --auth-mode titan --project-id 55`）**：
+   - **按业务链路全覆盖拉数**：依次核验中触曝光/点击 → 首页 Banner 与弹窗 → 详情页曝光、状态条、送礼点击、Pin 按钮、贡献榜 → 两套 Pin 卡曝光/关闭/送礼 → `livesdk_send_gift`（按 `gift_enter_from` 分组，验证全部有效送礼渠道均已上报新标识如 `is_team_up=1`）→ Live Goal 引导气泡与设置成功；
+   - **保留并汇报每次查询的 `url`（`.../event-analysis/result/zada...`）**：所有关键指标均附可点击的 TEA 查询结果直链，方便直接点开复核或后续一键回填至 One-Pager（见 [`stage-8-dashboards-and-one-pager.md` §3.4](stage-8-dashboards-and-one-pager.md#3-需求总览-one-pager薄索引与技术方案双向挂载--lean-feature-one-pager--cross-linking)）；
+   - **识别当日实时桶 200x 抽样 vs 低频精确计数**：大盘高频曝光/点击事件在当日实时桶常开启 200x 抽样（计数为 200 的整数倍，极低频分支可能因低于抽样阈值显示为 0），汇报时主动注明抽样口径，并结合 `livesdk_send_gift` 等低倍/精确事件交叉印证各渠道已真实跑通；
+   - **CLI 参数与未启用属性避坑**：查 UV 必须传 `--indicator users`（误传 `uv` 会报 `CLI_PARSE_ERROR: Allowed choices are count, users, penetration...`）；若 `--group` 中某属性报 `400062 attr is non-existent`，说明该事件尚未在 Tea 元数据启用该属性或属性名不同，立即剔除该属性重跑；
+   - **线上埋点分布异常的时间线归因**：若发现某预期枚举值为 0（如 `is_team_up=1` 下 `gallery_goal_update_type=1` 为 0 而 `3` 有 1,600），立即补拉 `--granularity hour` 小时级趋势，并对比同一时间段对照组（`is_team_up=0`）的正常比例与相关修复 MR / 发布单的合入放量时间点，明确区分「修复前旧包误报、新包尚未放量（建议放量 2–4h 后复查小时趋势）」与「代码仍存在漏报分支」。
+
+2. **Slardar 报警巡检与 `alarm-history` 时间窗切片（`--origin https://<internal-apm-platform> --site-type hybrid`）**：
+   - 先遍历涉及的全部真实流量 `bid` 核查 `alarm-rule-list`（确认本次新建的功能专属报警如 `#3158857 ~ #3158859` 触发数为 0）；
+   - **【暗坑】`alarm-history` 响应字段读取与 `6h / 12h / 24h / 48h` 切片**：`slardar web alarm-history` 的总次数在 `data.count`、数组在 `data.alarm_histories`（不能只找 `rows` / `list`，且 `alarm_histories` 单条元素常为空对象 `{}`）；若存量公共规则（如 `Lynx Engine Error Rate-V7`、`JSB Error Rate-V7`）48h 内 `count > 0`，必须按 **`6h / 12h / 24h / 48h` 分时间窗拉取 `data.count`**，判断报警是发生在放量前还是放量后。
+
+3. **Slardar 错误日志版本归因与新页面 PV 精确过滤**：
+   - **区分老版本缓存噪音与存量问题放大**：拉取 `js_error` / `fetch_error` / `jsb_error` / `real_container_error` 的 `data list` 样本时，必看 `metric_map.release`、`pid` 与 `raw.json` 详情——例如识别 Top 报错（如 `Cannot get TUX theme`）是否 100% 来自远古缓存版本（如 `1.0.0.53`）而线上最新发包版本（如 `1.0.0.208`）为 0；同时识别存量代码报错（如 `live-goal/pin` 调用 `close` bridge 报 `implementation not found`）是否因新功能曝光放量而被同步放大，并在报告中给出跟进建议；
+   - **【暗坑】`data list` 过滤新页面 `pid` 严禁用 `op: "contain"`**：Slardar `GenEngineQueryV2` 在 `pv` 与错误事件查询中不支持 `contain` 操作符（会报 `not support condition_type`），核验新页面（如 `pages/pin`）线上真实 PV 与 0 报错时必须用精确匹配 `{"type":"and","children":[{"type":"expression","op":"eq","field":"pid","values":["<exact_pid>"]}]}`。
+
+---
+
+## 6. 本阶段禁区（Non-goals of Stage 9）
 
 - ❌ 不在未查清 `git diff --stat` 的情况下提交批量 Starling 同步（防老版 `@sabjs/kit` 清空翻译）。
 - ❌ 不在创建单发布单后跳过 Stage 2 子流水线 `GetPipeline` 预检就凭印象断言节点编排，也不轻信 `CUSTOM` 项目的 `SCM编译` 假绿状态而不核对 Gecko `online_deployment` 真实出包。
 - ❌ 不在 Hybrid Gecko 仅需 DID 测试时建议或代点通过 `发布审核`（会直接推全量在线 CDN 并自动按比例放量），也不在正式全量时遗漏 `US-TTP` 的 `同步代码Commit到TTP` 待交互节点。
 - ❌ 不在未查明底层 Spark AIO 是否已自动重试或已正常停在 `0% + DID`（Bits 1 小时轮询超时假红）前盲目在 Bits 外层重跑；不盲信平台误抓 `error.png` 生成的修复 Prompt 去改 `master`；不未经确认直接点击「清理副作用并继续」覆盖他人线上单。
+- ❌ 上线后巡检时不因误读 `alarm-history` 字段名（漏读 `data.count` / `data.alarm_histories`）而谎报 0 报警，也不把远古缓存版本（如 `1.0.0.53`）的存量报错误判为本次新发包引入的回归。

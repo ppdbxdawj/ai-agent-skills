@@ -7,16 +7,32 @@ Follow this file strictly when 疆疆 asks to deploy to PPE, troubleshoot missin
 
 ---
 
-## 1. BITS 开发任务与 Spark AIO（`CUSTOM`）部署三道门禁 | BITS & Spark AIO Deployment Gates
+## 1. BITS 开发任务与 Spark AIO（`CUSTOM`）部署标准创建流程与门禁 | BITS & Spark AIO Standard Creation SOP & Gates
 
-1. **单任务收敛与全量真实构建包绑定**：
-   - 同一个需求涉及的所有前端包（包括 `HYBRID` 旧 Gecko 包与 `CUSTOM` `tiktok_spark_deploy` 新包，如 `gift-gallery-main`、`giftgallery-indicator`、`@tt-live-lynx/live-goal-minor`）必须合并绑定在**同一个** BITS 开发任务与同一个 `ppe_<feature>` 泳道下；
-   - 若因更换模板新建了替代开发任务，确认新任务已完整覆盖旧任务全部项目后，经疆疆同意用 `internal-cli bits develop close --dev-id <old_id> --reason "..." --yes` 关闭旧任务，防止每次 `git push` 重复触发两条流水线。
-2. **【核心暗坑】识别并切换 `CUSTOM` 项目的 `[Spark AIO] 部署原子`**：
-   - BITS 平台（无论 `44698` 还是 `34566` 模板）为 `CUSTOM`（`tiktok_spark_deploy`）项目首次生成的子流水线，默认只有 1 个 `SCM编译`（`job_atoms/scm_compile_beta`）占位节点——**跑绿了也只打 tar 包，根本不会部署到 PPE / Gecko**！
-   - **必做检查与修复**：用 `internal-cli --json bits pipelines get <sub_pipeline_id>` 检查所有 `CUSTOM` 子流水线。若 `stages[0].jobs[0].uses` 仍是 `job_atoms/scm_compile_beta`，必须用 `internal-cli --json bits pipelines set --pipeline-id <sub_pipeline_id> --file <dsl.json> --yes` 将该节点升级为 `job_atoms/spark_aio_deployment@5.0.0`（传入准确的 `code_path`、`deploy_env: "ppe"`、`ppe_lane: "ppe_<feature>"`、`repo_name` 与 `scm_configs`），再调用 `internal-cli --json bits pipelines run --pipeline-id <sub_pipeline_id> --yes` 触发真实发包。
-3. **Flinx 项目 Developer 权限前置排查**：
+> `[疆疆 updated 2026-12-08]` 凡在 `TikTok直播前端`（`space_id: 4084736770`）创建涉及 Spark AIO（`CUSTOM` / `tiktok_spark_deploy`）包的 BITS 开发任务，**固定按以下 4 步 SOP 执行**，严禁跳过任意一步：
+
+1. **Step 1 · 固定模版选择（禁止误选 `44698`）**：
+   - 只要改动包含任意 `CUSTOM`（`tiktok_spark_deploy`）包，固定沿用默认模版 **`Web 开发任务`（`workflowId: 34566`, `teamflowId: 0`）**（`auto_trigger_first_time: false`，不会在替换原子前误跑失败，也不会提前生成冗余发布单）；
+   - **严禁**自作主张改选 `44698`（`需求开发 - 营收互动 Lynx`）——该模版创建即自动触发 `SCM编译`（`scm_compile_beta`），而纯 Spark AIO 项目（如 `giftgallery-indicator`，无 SCM 绑定）会立刻报 `scm_repo_not_found`，且即使绑定了 SCM 也只会打空包不会发 Spark AIO。
+2. **Step 2 · 单任务收敛与全量真实构建包绑定**：
+   - 按四信号（`@tiktok-spark/deployment-solution` + `spark build` + `defineSparkConfig` + `Deployment(R)SpeedyPlugin`）核验各改动包归属：已迁移选 `CUSTOM`（`tiktok_spark_deploy|<name>`, `I18N`），未迁移保留 `HYBRID`（`I18N`）；
+   - 同一个需求涉及的所有前端包（`HYBRID` + `CUSTOM` 混合）必须合并绑定在**同一个** BITS 开发任务与同一个语义化 `ppe_<feature>` 泳道下；
+   - 若因更换模版新建了替代开发任务，确认新任务覆盖全部项目后，用 `devops-cli devops dev-task close <old_id>` 关闭旧任务，防止重复触发。
+3. **Step 3 · 【核心暗坑·运行前强制门禁】创建后立刻将全部 `CUSTOM` 子流水线切换为 `[Spark AIO] 部署原子`**：
+   - BITS 平台（无论 `44698` 还是 `34566` 模板）为 `CUSTOM`（`tiktok_spark_deploy`）项目首次生成的子流水线，默认都只有 1 个 `SCM编译`（`job_atoms/scm_compile_beta`）占位节点——**跑绿了也只打 tar 包，根本不会部署到 PPE / Gecko；无 SCM 绑定的包更会直接报错**！
+   - **建单后、触发运行前必做**：
+     1. 调 `devops-cli devops dev-task process info --task-id <new_dev_task_id>` 拿到全部 `project_type: 100`（`CUSTOM`）子流水线 `pipeline_id`；
+     2. 逐个调 `internal-cli --json bits pipelines get <sub_pipeline_id>` 检查 `data.pipeline.stages[0].jobs[0].uses`；
+     3. 只要仍是 `job_atoms/scm_compile_beta`，立刻参照同包历史成功流水线（如 `#3084780` 的 `1258373570306` / `1258285034498`）用 `internal-cli --json bits pipelines set --pipeline-id <sub_pipeline_id> --file <dsl.json> --yes` 升级为 `job_atoms/spark_aio_deployment@5.0.0`，写入本次真实的 `code_path`、`deploy_env: "ppe"`、`ppe_lane: "ppe_<feature>"`、`repo_name: "tiktok/live_revenue_monorepo"` 与 `scm_configs`（更新 `revision` 为当前分支），并回读确认 `uses === "job_atoms/spark_aio_deployment@5.0.0"`。
+   - **高频 Spark AIO 包参数速查**（`tiktok/live_revenue_monorepo`）：
+     - `gift-gallery-main`：`projectUniqueId: tiktok_spark_deploy|gift-gallery-main`，`code_path: subspaces/tiktok_live_lynx/gift-gallery-main`，`scm_repo_name: tiktok/live/tt_live_lynx_gift_gallery_main`
+     - `giftgallery-indicator`：`projectUniqueId: tiktok_spark_deploy|giftgallery-indicator`，`code_path: subspaces/tt_live_lynx_giftgallery_indicator/giftgallery-indicator`，`scm_repo_name: tiktok/live/giftgallery_indicator`
+4. **Step 4 · 触发真实发包与 Flinx Developer 权限前置排查**：
+   - 确认所有 `CUSTOM` 子流水线已切为 `job_atoms/spark_aio_deployment@5.0.0` 后，再触发运行（`internal-cli --json bits pipelines run --pipeline-id <sub_pipeline_id> --yes` 或 `devops-cli devops dev-task pipeline run`）；
    - 若 `[Spark AIO] 部署原子` 报 `403: [ProjectAccess] no permission for projectId: ..., you are not project developer`，立即通过 `internal-cli --json bits job-run <job_run_id> --pipeline-run-id <run_id>` 提取输出里的 `flinx_url`（形如 `https://<internal-fe-platform>/project/<id>/settings`）列给疆疆申请 Developer 权限；疆疆回复审批通过后立即重跑子流水线并盯到 `jobStatus: 14 (SUCCESS)`。
+5. **合码后增量修复分支（`fix/*`）的最小范围开发任务与历史流水线复用** `[疆疆 added 2026-12-04]`：
+   - 当主特性分支已合入 `master`、后续针对 QA / 线上缺陷单（如单个埋点或样式修复）单拉 `fix/*` 分支时，不要继续复用包含 6 个包的已合入大任务，而是新建**仅绑定本次实际改动包**的最小范围 BITS 开发任务，并将已合入/无用的旧开发任务关闭；
+   - 新任务中 `CUSTOM` 包同样严格按上方 Step 1 ~ Step 3 替换为 `job_atoms/spark_aio_deployment@5.0.0`，严禁凭猜测乱改仓库 `package.json` 或试错其它模板。
 
 ---
 
@@ -56,3 +72,6 @@ Follow this file strictly when 疆疆 asks to deploy to PPE, troubleshoot missin
    - **合码上线前必检两项**：
      1. 服务端 `org/api_idl` 特性分支合入 `master` 后，将各前端包 `sab.config.js` 的临时 IDL `branch` 切回 `'master'`；
      2. 将新建或新增了透传参数的 Spark 短链同步发布到 **线上（Online / Production）** 环境。
+4. **修复影响面收窄 vs `origin/master` 同源缺陷实锤核查** `[疆疆 added 2026-12-04]`：
+   - 修复单业务/单 tab 问题（如 `gallery_goal_update_type`）时，若疆疆追问“有没有影响到本来的逻辑 / 收窄范围”，立即将改动严格收窄至目标 tab（其余 tab 100% 恢复 `origin/master` 原逻辑）；
+   - 若疆疆进一步提示“看看 `origin/master` 上其他 tab 是不是真的也有问题，如果确实有问题可以一起改”，必须先在 `origin/master` 上逐行核查其余 tab（如 `gift`、`superfan`）的真实状态流转与口径定义，只有在定位到确凿同源 bug（精确到文件行号与复现路径）后才统一修复，并补齐各 tab 的回归单测。

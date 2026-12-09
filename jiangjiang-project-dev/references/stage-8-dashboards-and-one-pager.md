@@ -67,6 +67,12 @@ Follow this file strictly when 疆疆 asks to set up Slardar & Tea observability
 3. **落盘与双向互链收口**：
    - 用 `lark-cli docs +create --as user --parent-position my_library` 创建飞书文档（并在个人 Agent Store 留存一份 `.md` 备份，不写入仓库根目录以免污染 Git）；
    - 创建后，若疆疆要求或进入收口阶段，用 `lark-cli docs +update --as user --command block_replace` 将 `<cite type="doc" doc-id="<one_pager_token>" file-type="docx"></cite>` 同步补入**飞书前端技术方案**的英文 `Reference` → `FE` 行与中文 `参考` → `FE` 行（严禁全量 `overwrite` 破坏评论锚点），并 `docs +fetch` 回读确认。
+4. **上线后首日数据、查询链接与增量单据回填 One-Pager** `[疆疆 added 2026-12-04]`：
+   - 当功能上线放量后疆疆要求「把链接和数据也都总结到 One-Pager 文档里」时：
+     1. 先用 `lark-cli docs +fetch --as user --doc <token> --detail with-ids` 拉取现有块 ID（若登录态过期走 split-flow `lark-cli auth login --domain docs --no-wait --json` + `lark-cli auth qrcode`）；
+     2. 用定点 `block_replace` 在既有表格补齐后续增量链接（如 `POC & 文档` 补修复 MR 与关联 Meego 单、`看板与监控` 补中触 overview 与存量关键报警直链、`测试与发布` 补增量 BITS 开发任务），**严禁整表覆盖破坏原有的 `<cite type="user">`（@人）标签**；
+     3. 用 `append` 在文档末尾新增 `上线首日数据与埋点验证（YYYY-MM-DD）` 章节：先用一段话给出放量时间、专属报警 0 触发与新页面 0 报错结论，再用一张「模块｜验证范围｜首日数据快照｜TEA 查询链接」表汇总各模块真实数据与 TEA 查询结果直链（`result/zada...`），最后附 1~2 条待跟进观察项（同步更新个人 Agent Store 中的 `.md` 备份）；
+     4. **回读校验 0 `<code>` 噪音**：更新后用 `docs +fetch` 校验全篇 `<code>` 数量为 0——埋点状态枚举（如 `normal`、`team_up_start`、`timeout_close`、`manual_close`、`update_type=3`）一律转化为“常规态 / 开启放大态 / 超时关闭 / 手动关闭 / 更新已有 Goal”等自然中文描述。
 
 ---
 
