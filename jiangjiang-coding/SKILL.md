@@ -157,7 +157,7 @@ This skill is not the harness; it is the **policy + memory** layer riding on top
 |---|---|
 | 提交、双语 changelog、rebase、push、PR | [`references/git-and-changelog.md`](references/git-and-changelog.md) |
 | 数据建模、队列 / 限流、敏感配置、节点契约 / 服务拆分、资产输出格式 | [`references/architecture-and-data.md`](references/architecture-and-data.md) |
-| 写技术文档 / 周报 / 评审材料 / 给 leader 的变更说明 | [`references/communication-and-docs.md`](references/communication-and-docs.md) |
+| 写技术文档 / GitHub README / 周报 / 评审材料 / 给 leader 的变更说明 | [`references/communication-and-docs.md`](references/communication-and-docs.md) |
 | 写 AI coding plan / implementation plan / 技术方案 / Plan Mode 方案 | [`references/plan-writing.md`](references/plan-writing.md) |
 | 工作项目开发多阶段流程（Stage 1: PRD Review → Stage 2: 评审会复盘 → Stage 3: 前端技术方案/FE Plan → Stage 4: 切分支开发 → Stage 5: 技术评审与 IDL → Stage 6: 埋点与 ByteIO 三方对账 → Stage 7: PPE 联调/QA 对账/合码走查 → Stage 8: Slardar/Tea 看板与 One-Pager 收口 → Stage 9: 合入主干、线上单发布单/DID 灰度与上线后日志/报警/埋点巡检，阶段严格隔离） | [`../jiangjiang-project-dev/SKILL.md`](../jiangjiang-project-dev/SKILL.md) `[2026-12-04]` |
 | 出现意料外报错、典型坑、安全 / 密钥事故 | [`references/pitfalls.md`](references/pitfalls.md) |

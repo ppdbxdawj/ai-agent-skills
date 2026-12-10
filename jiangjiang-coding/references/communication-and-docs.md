@@ -18,6 +18,8 @@ Read this when writing technical write-ups, weekly reports, design docs, review 
   Reserve tables for genuine multi-column comparisons; lead with narrative for key numbers.
 - **克制使用行内 `<code>` / 反引号，严禁满篇灰底胶囊标签**：在飞书文档、One-Pager、对外总结与数据表里，行内 `<code>` 会渲染成高对比度的灰底小框，滥用会让段落和表格碎成视觉噪音。**日期时间、版本号、单号/报警 ID、数值与比较符、UI 按钮/标签文案、分支名、表格整列的包名/短链名（尤其 `<a>` 链接内部）一律用普通文本**；数据汇总里优先把底层枚举值（如 `team_up_start`、`timeout_close`）转成自然中文说明（如“开启放大态”“超时关闭”），避免满屏灰底代码块。`[疆疆 added 2026-12-04 (cross-project)]`  
   Restrain inline `<code>` / backticks in Feishu docs, One-Pagers, and outward-facing summaries: never wrap dates/times, version numbers, ticket/alarm IDs, numeric values, UI copy, branch names, whole table columns, or link text (`<a><code>...</code></a>`) in `<code>`, and translate raw enum keys into natural language in data summaries rather than littering paragraphs and tables with gray inline-code pills.
+- **GitHub 仓库双语 `README` 一律拆成两份独立纯单语文件 + 顶部居中语言切换条，严禁单文件逐行中英混排** — 默认主页 `README.md` 用纯英文（顶部居中 `<div align="center">`，标题下放 `**English** · [简体中文](./README.zh-CN.md)` + 精简定位语 + 徽章栏，对齐 `AIEvoPet` 风格），中文版独立放在 `README.zh-CN.md`（顶部放 `[English](./README.md) · **简体中文**`）；严禁把聊天对话里的「逐条中英混排」套进 GitHub README 导致篇幅翻倍、阅读割裂。`[疆疆 added 2026-12-10 (cross-project)]`  
+  For bilingual GitHub repository READMEs, **always split into two standalone single-language files** (`README.md` in pure English + `README.zh-CN.md` in pure Simplified Chinese) with a centered header, language switcher (`**English** · [简体中文](./README.zh-CN.md)`), concise tagline, and badges — **never** interleave English and Chinese line-by-line inside a single README file.
 
 ## 视角与署名
 
