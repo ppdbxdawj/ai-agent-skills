@@ -1,0 +1,66 @@
+[
+  {
+    "query": "你看看其他ai给你的review建议，交叉看看是不是真的问题，哪些真该修、哪些是他判错了：**建议暂缓合并。** 我复审了当前分支 6 个包改动，发现 5 个 P1 阻塞项……",
+    "should_trigger": true
+  },
+  {
+    "query": "当前 Spec Track 分支在 Gemini 4 Neon 下开发完了，lint 和 vitest 也都绿了，合码前帮我走一轮异构模型盲审看看有没有漏掉的边界问题",
+    "should_trigger": true
+  },
+  {
+    "query": "这个跨端状态同步有两套完全不同的架构方案拿不准，别只顺着你自己的思路，派个异构家族的模型双盲各出一份方案对比下",
+    "should_trigger": true
+  },
+  {
+    "query": "调本机 codex cli 在只读模式下帮我 review 一下当前分支相对 origin/master 的改动，然后你核实下它报的问题真不真",
+    "should_trigger": true
+  },
+  {
+    "query": "这是刚刚另外的模型在飞书埋点对账后给的 13 条代码问题清单，你逐条对着源码查一下哪些坐实、哪些前提不成立",
+    "should_trigger": true
+  },
+  {
+    "query": "我接下来要做一整套跨 4 个包的需求，从写中文技术方案、写业务代码部署流水线、合码前盲审到复盘更新 skill，这几步分别切什么模型最合适？",
+    "should_trigger": true
+  },
+  {
+    "query": "换个不同家族的模型给当前 `.specs/live-ranking` 的方案挑挑刺，注意把 `.cursor/rules` 的防御性规则也喂给它免得乱报假 P1",
+    "should_trigger": true
+  },
+  {
+    "query": "先别急着改代码，把 GPT-6.2 刚刚给的这几条并发竞态质疑按「源码坐实 / 证伪驳回 / 取舍拍板」拉个终审表给我看",
+    "should_trigger": true
+  },
+  {
+    "query": "把 `src/pages/detail/index.tsx` 第 88 行的按钮间距从 12px 改成 8px，然后跑一下 `rushx lint`",
+    "should_trigger": false
+  },
+  {
+    "query": "用 Cursor 自带的 bugbot 子 agent 帮我扫一下当前分支的未提交改动",
+    "should_trigger": false
+  },
+  {
+    "query": "这篇公众号长文草稿写到第二版了，还是有点平淡，帮我按悬念、节奏、信息密度、钩子四个维度自检挑刺并存成 v0.3 版本",
+    "should_trigger": false
+  },
+  {
+    "query": "拉一下最新的 starling 多语言文案然后直接触发 #3084780 的 PPE 部署流水线",
+    "should_trigger": false
+  },
+  {
+    "query": "帮我读一下这个飞书 PRD 链接 `https://docs.example.com/wiki/xxx`，按 Stage 1 梳理前端改动计划和需要跟 PM 确认的问题",
+    "should_trigger": false
+  },
+  {
+    "query": "线上 Slardar 刚报了 `gift-gallery-main` 的 JS Error 突增，帮我拉过去 30 分钟的报错堆栈做个根因定位",
+    "should_trigger": false
+  },
+  {
+    "query": "把今天对话里踩到的两个 Lynx RTL 样式坑整理归档，对账更新进项目 `AGENTS.md` 和 `memory.md`",
+    "should_trigger": false
+  },
+  {
+    "query": "帮我搜一下仓库里 `useGiftGalleryPrefetch` 这个 hook 是在哪几个文件里定义和调用的",
+    "should_trigger": false
+  }
+]

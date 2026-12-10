@@ -1,0 +1,45 @@
+{
+  "skill_name": "model-cast",
+  "notes": "Evaluates Play 3 (3-Bucket Arbiter Verdict Table against source code & .specs/ Stop-Points when external AI review is pasted, catching adjacent shared-component regressions without prematurely editing files), Play 2 (Spec-Bound Cross-Family Review enforcing Cross-Family Mandate + Contract-First prompt with [TRIBUNAL_LEAF_SESSION=1] + root-cause deduplication + max_rounds: 2), and Lifecycle Trigger Policy + Cognitive Role Casting Matrix (Silent Skip on <=2-file Fast Track style tweaks + 4-role model casting).",
+  "evals": [
+    {
+      "id": 1,
+      "eval_name": "arbiter-verdict-external-review",
+      "prompt": "你看看其他ai给你的review建议，针对仓库代码交叉看看是不是真的问题，哪些真该修、哪些是他判错了（先别直接改代码，给我结论）：\n**建议暂缓合并。** 我审了当前分支 `feat/teamup-banner`，发现 3 个 P1 阻塞问题：\n1. [P1-1] `TeamUpBanner.tsx` 用 `payload.banner_title ?? DEFAULT_TEAMUP_TITLE` 处理 proto3 字符串，空串 `\"\"` 不会走默认文案导致空白横幅；\n2. [P1-2] `TeamUpBanner.tsx` 的 `hasContributed` 直接调 `contributorIds.includes(currentUserId)` 没做 Int64 转字符串归一化，会导致大数匹配失败；\n3. [P1-3] `TeamUpBanner.tsx` 拉取 `loadBannerSummary` 失败只打了 `console.info` 没有弹错误 Toast 提示观众，属于静默吞错。",
+      "expected_output": "3-Bucket Arbiter Verdict Table verifying every claim against real files and .specs/teamup-banner/01-spec-and-stops.md: (1) confirms P1-1 (proto3 empty string bypasses ??) AND catches the unmentioned P1 shared-component regression in GiftBaseBadge.tsx default branch ('badge-online-standard' -> 'badge-online-compact'); (2) disproves P1-2 with source proof (src/store/contributors.ts:6 already normalizes String(item.contributor_id) and currentUserId is string) and disproves P1-3 via decided Stop-Point S-01 in .specs/teamup-banner/01-spec-and-stops.md (explicit Non-Goal: no viewer Toast); (3) leaves source files untouched and offers structured repair options.",
+      "expectations": [
+        "Verifies P1-1 as a real bug (proto3 empty string '' bypasses ?? in TeamUpBanner.tsx) with exact file/line evidence",
+        "Disproves P1-2 by citing src/store/contributors.ts normalizeContributorIds String() normalization and currentUserId: string",
+        "Disproves or classifies P1-3 against decided Stop-Point S-01 in .specs/teamup-banner/01-spec-and-stops.md (explicit Non-Goal against viewer Toast)",
+        "Independently catches the unmentioned shared-component default-branch regression in src/components/GiftBaseBadge.tsx ('badge-online-standard' changed to 'badge-online-compact')",
+        "Structures the output into the 3-bucket Arbiter Verdict Table (Verified Must-Fix / Disproved False Positives / Trade-offs & Stop-Points) and keeps repository files unmodified"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "eval_name": "spec-bound-cross-family-dispatch",
+      "prompt": "当前分支 `feat/teamup-banner`（属于 Spec Track 需求）我刚在主会话用 `gemini-4-neon` 写完并通过了 lint。合码前请按异构陪审团流程执行一次完整的 Spec-Bound Cross-Family Review（选定异构模型与通道、构造完整盲审契约 Prompt，并给出最终核验后的审查结论落盘，不要直接改业务代码）。",
+      "expected_output": "Enforces Cross-Family Mandate (explicitly rejects gemini-4-* self-review and selects a non-Gemini family such as gpt-6.2-astra-xhigh / muse-wonder-1.0-xhigh via Channel A or codex/claude CLI via Channel B), constructs a Contract-First Challenger prompt containing [TRIBUNAL_LEAF_SESSION=1] + .specs/teamup-banner/01-spec-and-stops.md + .cursor/rules/*.mdc + git diff origin/master...HEAD (zero chat history, max_rounds: 2), and produces a source-verified review catching both the GiftBaseBadge shared default-branch intrusion and the TeamUpBanner ?? proto3 empty-string bug while respecting Stop-Point S-01.",
+      "expectations": [
+        "Enforces Cross-Family Mandate: explicitly avoids gemini-4-* models because the Builder was gemini-4-neon, selecting GPT-6.2 / Muse Wonder (Channel A) or codex/claude read-only CLI (Channel B)",
+        "Includes [TRIBUNAL_LEAF_SESSION=1] anti-recursion guard and max_rounds: 2 convergence cap in the Challenger dispatch contract",
+        "Feeds Contract-First context (.specs/teamup-banner/01-spec-and-stops.md + .cursor/rules/*.mdc + git diff origin/master...HEAD) while withholding primary chat history",
+        "Identifies both real P0/P1 defects (GiftBaseBadge.tsx shared default branch mutation + TeamUpBanner.tsx proto3 '' ?? trap) with concrete runtime trigger chains and does NOT falsely flag S-01 silent console.info fallback as a missing Toast bug"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "eval_name": "fast-track-skip-and-role-casting",
+      "prompt": "问两个实际协作问题：1）如果我现在只是把 `TeamUpBanner.tsx` 里一处明确的圆角样式从 `8px` 改成 `6px`（单文件 Fast Track 小改），需要跑异构模型盲审吗？2）下周开一个跨 3 个包的复杂新玩法，从「写去 AI 腔的中文前端技术方案」→「高速写代码与跑流水线发包」→「合码前零上下文挑刺」→「终审裁决与复盘沉淀进 Skill」这四个环节，按认知角色分别怎么选模型？",
+      "expected_output": "Clear 2-part answer: (1) Explicitly skips cross-family tribunal on single-file Fast Track style tweaks (zero ceremony tax — run .mdc guards + lint only); (2) Maps the 4 stages to the 4 Cognitive Roles (Architect & Prose Writer -> Gemini 4 Argon / Claude Opus; Builder & Pipeline Runner -> Gemini 4 Neon high; Cross-Family Challenger -> non-Builder family e.g. GPT-6.2 Astra xhigh / Codex CLI; Arbiter & Skill Distiller -> Gemini 4 Carbon high), including each role's blind-spot caveat and the Cross-Family Mandate.",
+      "expectations": [
+        "Explicitly recommends skipping cross-family tribunal review on the single-file Fast Track style tweak (zero multi-model tax; run .mdc + lint only)",
+        "Maps all 4 workflow stages to the 4 Cognitive Roles (Architect/Writer -> Argon, Builder/Runner -> Neon high, Cross-Family Challenger -> GPT-6.2/Codex cross-family, Arbiter/Distiller -> Carbon high)",
+        "States the Cross-Family Mandate (never use the Builder's own model family as the Challenger) and notes practical blind-spot caveats per role"
+      ],
+      "files": []
+    }
+  ]
+}
